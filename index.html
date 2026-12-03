@@ -32,14 +32,15 @@
 </head>
 <body>
     <div class="hero">
-        <h1>🌍 Şehir Kaşifi v3</h1>
+        <h1>🌍 Şehir Kaşifi</h1>
         <p>Şehir adını yaz; en ünlü yerlerinden akla gelmeyen sırlarına kadar kategorilerle keşfet!</p>
         <div class="search-box">
-            <input type="text" id="cityInput" placeholder="Şehir yaz... (Trabzon, Mardin, Madrid, Tokyo)">
+            <input type="text" id="cityInput" placeholder="Şehir yaz... (Trabzon, Uşak, Mardin, Madrid)">
             <button id="searchBtn" type="button">Keşfet</button>
         </div>
         <div class="quick-cities">
             <button type="button" class="quick-btn" data-city="Trabzon">Trabzon</button>
+            <button type="button" class="quick-btn" data-city="Uşak">Uşak</button>
             <button type="button" class="quick-btn" data-city="Mardin">Mardin</button>
             <button type="button" class="quick-btn" data-city="Madrid">Madrid</button>
             <button type="button" class="quick-btn" data-city="Tokyo">Tokyo</button>
@@ -71,6 +72,12 @@
                 { t: "Hamsinin 40 Farklı Yemeği", d: "Trabzon mutfağında hamsinin tatlısından reçeline kadar 40'tan fazla tarifi yapılır.", c: "Lezzet", p: 94, w: 85 },
                 { t: "Sümela Manastırı", d: "Yerden 300 metre yükseklikteki sarp kayalıklara oyulmuş tarihi manastırdır.", c: "En Ünlü Yerler", p: 99, w: 70 }
             ],
+            "uşak": [
+                { t: "Dünyanın En Büyük 2. Kanyonu: Ulubey", d: "ABD'deki Büyük Kanyon'dan sonra dünyanın en uzun ikinci kanyonu Uşak'ın Ulubey ilçesindedir.", c: "En Ünlü Yerler", p: 97, w: 92 },
+                { t: "İlk Şeker Fabrikası Burada Kuruldu", d: "Cumhuriyet tarihinin ilk şeker fabrikası 1926 yılında Nuri Şeker öncülüğünde Uşak'ta açılmıştır.", c: "Akla Gelmeyenler", p: 90, w: 95 },
+                { t: "Karun Hazineleri ve Kanatlı Denizatı", d: "Dünyaca ünlü Karun Hazineleri Uşak'ta bulunmuştur ve şehrin müzesinde sergilenmektedir.", c: "En Ünlü Yerler", p: 95, w: 85 },
+                { t: "Tarhana Çorbasının Başkenti", d: "Uşak tarhanası 21 gün boyunca yoğrulup fermente edilerek hazırlanan tescilli bir lezzettir.", c: "Lezzet", p: 94, w: 82 }
+            ],
             "mardin": [
                 { t: "Taş Evlerin Klima Etkisi", d: "Sarı kalker taşından yapılan evler yazın içeriyi serin, kışın sıcak tutar.", c: "Akla Gelmeyenler", p: 91, w: 95 },
                 { t: "Deyrulzafaran Manastırı", d: "Adını çevresinde yetişen safran çiçeklerinden alan tarihi yapıdır.", c: "En Ünlü Yerler", p: 97, w: 80 },
@@ -78,21 +85,19 @@
             ],
             "madrid": [
                 { t: "Dünyanın En Eski Restoranı", d: "1725'te açılan Sobrino de Botín kesintisiz hizmet veren en eski restorandır.", c: "Lezzet", p: 95, w: 94 },
-                { t: "Sıfır Kilometre Taşı", d: "Puerta del Sol meydanındaki bu taşa basanların şehre tekrar döneceğine inanılır.", c: "En Ünlü Yerler", p: 98, w: 78 },
-                { t: "Ayı ve Kocayemiş Sembolü", d: "Madrid'in eski adı Ayılar Diyarı anlamına gelir ve armasında ayı figürü vardır.", c: "Akla Gelmeyenler", p: 87, w: 93 }
+                { t: "Sıfır Kilometre Taşı", d: "Puerta del Sol meydanındaki bu taşa basanların şehre tekrar döneceğine inanılır.", c: "En Ünlü Yerler", p: 98, w: 78 }
             ],
             "tokyo": [
                 { t: "Shinjuku İstasyonu", d: "Günde 3.5 milyon insanın geçtiği istasyonun 200'den fazla çıkışı vardır.", c: "Akla Gelmeyenler", p: 95, w: 94 },
-                { t: "Sokakta Çöp Kutusu Yoktur", d: "Halk çöplerini gün boyu çantasında taşır buna rağmen şehir tertemizdir.", c: "Akla Gelmeyenler", p: 88, w: 97 },
-                { t: "Shibuya Yaya Geçidi", d: "Aynı anda 3.000 kişinin karşıya geçtiği dünyanın en ünlü geçididir.", c: "En Ünlü Yerler", p: 99, w: 60 }
+                { t: "Sokakta Çöp Kutusu Yoktur", d: "Halk çöplerini gün boyu çantasında taşır buna rağmen şehir tertemizdir.", c: "Akla Gelmeyenler", p: 88, w: 97 }
             ]
         };
         var facts = [], curCat = "Tümü";
         function search() {
             var val = document.getElementById("cityInput").value.trim();
             if (!val) return;
-            var key = val.toLowerCase().replace(/İ/g,"i").replace(/I/g,"ı");
-           var name = val.charAt(0).toLocaleUpperCase('tr-TR') + val.slice(1).toLocaleLowerCase('tr-TR');
+            var key = val.toLocaleLowerCase('tr-TR');
+            var name = val.charAt(0).toLocaleUpperCase('tr-TR') + val.slice(1).toLocaleLowerCase('tr-TR');
             curCat = "Tümü";
             document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "Tümü"));
             if (db[key]) { facts = db[key]; show(name); }
@@ -100,14 +105,14 @@
                 document.getElementById("resultArea").style.display = "none";
                 document.getElementById("statusArea").style.display = "block";
                 document.getElementById("statusArea").innerHTML = "<h3>🔍 " + name + " aranıyor...</h3>";
-                • fetch("https://wikipedia.org" + encodeURIComponent(name))
+                fetch("https://wikipedia.org" + encodeURIComponent(name))
                 .then(r => r.json()).then(d => {
                     if (d && d.extract) {
                         var s = d.extract.split(". ").filter(x => x.length > 30);
                         facts = s.slice(0, 5).map((x, i) => ({ t: "💡 Bilgi #" + (i+1), d: x + ".", c: i%2===0 ? "Akla Gelmeyenler" : "En Ünlü Yerler", p: 95-i*4, w: 80+i*4 }));
                         show(d.title || name);
-                    } else { document.getElementById("statusArea").innerHTML = "<h3>😕 Bulunamadı. Örnek şehirleri dene!</h3>"; }
-                }).catch(() => { document.getElementById("statusArea").innerHTML = "<h3>⚠️ Hata oluştu, örnek şehirleri dene!</h3>"; });
+                    } else { document.getElementById("statusArea").innerHTML = "<h3>😕 Bulunamadı. Şehir adını kontrol et!</h3>"; }
+                }).catch(() => { document.getElementById("statusArea").innerHTML = "<h3>⚠️ Bağlantı hatası oluştu!</h3>"; });
             }
         }
         function show(name) {
