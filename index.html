@@ -3,125 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Şehir Kaşifi - Akla Gelmeyen Şehir Bilgileri</title>
+    <title>Şehir Kaşifi</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: #0b1120; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-
-        .hero { background: radial-gradient(circle at top, #1e293b 0%, #0b1120 100%); padding: 60px 20px 45px; text-align: center; border-bottom: 1px solid #1e293b; }
-        .hero h1 { font-size: 2.6rem; margin-bottom: 12px; color: #38bdf8; }
-        .hero p { color: #94a3b8; font-size: 1.05rem; max-width: 620px; margin: 0 auto 30px; line-height: 1.5; }
-
-        .search-box { max-width: 580px; margin: 0 auto; display: flex; gap: 10px; }
-        .search-box input { flex: 1; padding: 16px 20px; border-radius: 14px; border: 2px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; outline: none; transition: 0.3s; }
-        .search-box input:focus { border-color: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
-        .search-box button { padding: 16px 30px; border-radius: 14px; border: none; background: #38bdf8; color: #0f172a; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; }
-        .search-box button:hover { background: #0284c7; color: #fff; }
-
-        .quick-cities { margin-top: 18px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; color: #64748b; }
-        .quick-btn { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
-        .quick-btn:hover { border-color: #38bdf8; color: #38bdf8; transform: translateY(-1px); }
-
-        .container { max-width: 1100px; width: 100%; margin: 30px auto; padding: 0 20px; flex: 1; }
-        
-        .city-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-        .city-title { font-size: 1.9rem; color: #f8fafc; }
-        .fact-count { background: #1e293b; color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #334155; }
-
-        .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 28px; background: #1e293b; padding: 16px; border-radius: 14px; border: 1px solid #334155; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #0b1120; color: #f8fafc; min-height: 100vh; }
+        .hero { background: #1e293b; padding: 50px 20px; text-align: center; border-bottom: 1px solid #334155; }
+        .hero h1 { font-size: 2.4rem; color: #38bdf8; margin-bottom: 10px; }
+        .hero p { color: #94a3b8; margin-bottom: 25px; }
+        .search-box { max-width: 520px; margin: 0 auto; display: flex; gap: 10px; }
+        .search-box input { flex: 1; padding: 14px; border-radius: 10px; border: 2px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; }
+        .search-box button { padding: 14px 25px; border-radius: 10px; border: none; background: #38bdf8; color: #0f172a; font-weight: bold; cursor: pointer; }
+        .quick-cities { margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .quick-btn { background: #0f172a; border: 1px solid #334155; color: #cbd5e1; padding: 6px 14px; border-radius: 20px; cursor: pointer; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: #1e293b; padding: 15px; border-radius: 12px; }
         .categories { display: flex; gap: 8px; flex-wrap: wrap; }
-        .cat-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 9px 16px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
-        .cat-btn.active, .cat-btn:hover { background: #38bdf8; color: #0f172a; font-weight: 700; border-color: #38bdf8; }
-
-        .sort-wrapper { display: flex; align-items: center; gap: 8px; }
-        .sort-wrapper label { font-size: 0.85rem; color: #94a3b8; }
-        .sort-select { background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 9px 14px; border-radius: 10px; outline: none; cursor: pointer; font-size: 0.9rem; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
-        .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
-        .card:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
-        .badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 5px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
-        .score-pill { background: rgba(251, 191, 36, 0.15); color: #fbbf24; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
-        .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: #f1f5f9; line-height: 1.35; }
-        .card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; }
-
-        .status-box { text-align: center; padding: 60px 20px; color: #64748b; }
-        .loader { border: 4px solid #1e293b; border-top: 4px solid #38bdf8; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        footer { text-align: center; padding: 22px; color: #64748b; font-size: 0.88rem; border-top: 1px solid #1e293b; margin-top: 50px; }
+        .cat-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+        .cat-btn.active { background: #38bdf8; color: #0f172a; font-weight: bold; }
+        .sort-select { background: #0f172a; color: #fff; border: 1px solid #334155; padding: 8px; border-radius: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+        .card-top { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; }
+        .badge { color: #38bdf8; font-weight: bold; }
+        .score { color: #fbbf24; font-weight: bold; }
+        .card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+        .card p { color: #94a3b8; font-size: 0.92rem; line-height: 1.4; }
     </style>
 </head>
 <body>
-
     <div class="hero">
-        <h1>🌍 Şehir Kaşifi v2</h1>
-        <p>Dünyadan veya Türkiye'den istediğin şehri yaz; en ünlü yerlerinden akla gelmeyen ilginç sırlarına kadar kategorilere ayrılmış şekilde keşfet!</p>
-        
-        <form class="search-box" onsubmit="event.preventDefault(); searchCity();">
-            <input type="text" id="cityInput" placeholder="Şehir adı yazın... (Örn: Trabzon, Mardin, Madrid, Tokyo)">
-            <button type="submit">Keşfet</button>
-        </form>
-
+        <h1>🌍 Şehir Kaşifi v3</h1>
+        <p>Şehir adını yaz; en ünlü yerlerinden akla gelmeyen sırlarına kadar kategorilerle keşfet!</p>
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Şehir yaz... (Trabzon, Mardin, Madrid, Tokyo)">
+            <button id="searchBtn" type="button">Keşfet</button>
+        </div>
         <div class="quick-cities">
-            <span>Hızlı Keşif:</span>
-            <button type="button" class="quick-btn" onclick="quickSearch('Trabzon')">Trabzon</button>
-            <button type="button" class="quick-btn" onclick="quickSearch('Mardin')">Mardin</button>
-            <button type="button" class="quick-btn" onclick="quickSearch('Madrid')">Madrid</button>
-            <button type="button" class="quick-btn" onclick="quickSearch('Tokyo')">Tokyo</button>
-            <button type="button" class="quick-btn" onclick="quickSearch('İzmir')">İzmir</button>
+            <button type="button" class="quick-btn" data-city="Trabzon">Trabzon</button>
+            <button type="button" class="quick-btn" data-city="Mardin">Mardin</button>
+            <button type="button" class="quick-btn" data-city="Madrid">Madrid</button>
+            <button type="button" class="quick-btn" data-city="Tokyo">Tokyo</button>
         </div>
     </div>
-
-    <div class="container" id="resultArea" style="display: none;">
-        <div class="city-header">
-            <h2 class="city-title" id="selectedCityTitle"></h2>
-            <span class="fact-count" id="factCountBadge"></span>
-        </div>
-        
+    <div class="container" id="resultArea" style="display:none;">
+        <h2 id="selectedCityTitle" style="margin-bottom:15px;"></h2>
         <div class="controls">
             <div class="categories">
-                <button type="button" class="cat-btn active" onclick="filterCategory('Tümü', this)">✨ Tümü</button>
-                <button type="button" class="cat-btn" onclick="filterCategory('Akla Gelmeyenler', this)">🤯 Akla Gelmeyenler</button>
-                <button type="button" class="cat-btn" onclick="filterCategory('En Ünlü Yerler', this)">📸 Gezilecek & Ünlü</button>
-                <button type="button" class="cat-btn" onclick="filterCategory('Tarih & Kültür', this)">🏛️ Tarih & Kültür</button>
-                <button type="button" class="cat-btn" onclick="filterCategory('Lezzet & Yaşam', this)">🍽️ Lezzet & Yaşam</button>
+                <button type="button" class="cat-btn active" data-cat="Tümü">✨ Tümü</button>
+                <button type="button" class="cat-btn" data-cat="Akla Gelmeyenler">🤯 Akla Gelmeyenler</button>
+                <button type="button" class="cat-btn" data-cat="En Ünlü Yerler">📸 En Ünlü Yerler</button>
+                <button type="button" class="cat-btn" data-cat="Lezzet">🍽️ Lezzet</button>
             </div>
-
-            <div class="sort-wrapper">
-                <label for="sortSelect">Sırala:</label>
-                <select class="sort-select" id="sortSelect" onchange="renderCards()">
-                    <option value="popular">🔥 En Ünlü / En Popüler</option>
-                    <option value="weird">🕵️ En Akla Gelmeyen / Sıra Dışı</option>
-                    <option value="rating">⭐ En Çok İlgi Çeken</option>
-                </select>
-            </div>
+            <select class="sort-select" id="sortSelect">
+                <option value="popular">🔥 En Ünlü / Popüler</option>
+                <option value="weird">🕵️ En Akla Gelmeyen</option>
+            </select>
         </div>
-
         <div class="grid" id="cardsGrid"></div>
     </div>
-
-    <div class="container status-box" id="statusArea">
-        <h3>👆 Merak ettiğin herhangi bir şehri yukarıya yaz ve keşfe başla!</h3>
+    <div class="container" id="statusArea" style="text-align:center; color:#64748b; padding:40px;">
+        <h3>👆 Yukarıdan bir şehir seç veya yaz!</h3>
     </div>
-
-    <footer>
-        Şehir Kaşifi &copy; 2026 — Her şehrin bilinmeyen bir hikayesi vardır.
-    </footer>
-
     <script>
-        const curatedCities = {
+        var db = {
             "trabzon": [
-                { title: "Uzungöl Aslında Bir Heyelan Gölüdür", desc: "Yapay sanılan Uzungöl, 1600'lü yıllarda yamaçtan kopan dev kayaların Haldizen Deresi'nin önünü kapatmasıyla doğal olarak oluşmuştur.", category: "Akla Gelmeyenler", popularity: 96, weirdness: 92, rating: 98 },
-                { title: "Hamsinin 40'tan Fazla Yemeği Yapılır", desc: "Trabzon mutfağında hamsinin tatlısı, reçeli, böreği, pilavı ve ekmeği dahil 40'tan fazla farklı tarifi bulunur.", category: "Lezzet & Yaşam", popularity: 94, weirdness: 85, rating: 95 },
-                { title: "Sümela Manastırı Yerden 300 Metre Yüksekte", desc: "Sarp kayalıklara oyulmuş manastırın dış duvarlarındaki fresklerin bir kısmı hala çözülememiş gizemli semboller taşır.", category: "En Ünlü Yerler", popularity: 99, weirdness: 70, rating: 97 },
-                { title: "Kanuni Sultan Süleyman Burada Kuyumculuk Öğrendi", desc: "Trabzon'da doğan Kanuni, çocukluğunda burada usta bir kuyumcunun yanında altın ve gümüş işlemeciliği öğrenmiştir.", category: "Tarih & Kültür", popularity: 89, weirdness: 88, rating: 91 }
+                { t: "Uzungöl Bir Heyelan Gölüdür", d: "Yapay sanılan Uzungöl, yamaçtan kopan dev kayaların derenin önünü kapatmasıyla doğal oluşmuştur.", c: "Akla Gelmeyenler", p: 96, w: 94 },
+                { t: "Hamsinin 40 Farklı Yemeği", d: "Trabzon mutfağında hamsinin tatlısından reçeline kadar 40'tan fazla tarifi yapılır.", c: "Lezzet", p: 94, w: 85 },
+                { t: "Sümela Manastırı", d: "Yerden 300 metre yükseklikteki sarp kayalıklara oyulmuş tarihi manastırdır.", c: "En Ünlü Yerler", p: 99, w: 70 }
             ],
             "mardin": [
-                { title: "Taş Evlerin Klima Etkisi", desc: "Mardin'in sarı kalker taşından yapılan tarihi evleri gözenekli yapısı sayesinde yazın içeriyi buz gibi serin, kışın ise sıcak tutar.", category: "Akla Gelmeyenler", popularity: 91, weirdness: 94, rating: 96 },
-                { title: "Deyrulzafaran Manastırı'nın Safran Sırrı", desc: "Adını çevresinde yetişen safran çiçeklerinden alan manastırın harcında da safran bitkisi kullanıldığı rivayet edilir.", category: "En Ünlü Yerler", popularity: 97, weirdness: 82, rating: 95 },
-                { title: "Mavi Badem Şekeri (Hayalet Şeker)", desc: "Rengini doğal lahmacun/hayalet ağacı özünden alan Mardin'in meşhur mavi badem şekeri Türkiye'de sadece burada bu gelenekle üretilir.", category: "Lezzet & Yaşam", popularity: 94, weirdness: 88, rating: 93 }
+                { t: "Taş Evlerin Klima Etkisi", d: "Sarı kalker taşından yapılan evler yazın içeriyi serin, kışın sıcak tutar.", c: "Akla Gelmeyenler", p: 91, w: 95 },
+                { t: "Deyrulzafaran Manastırı", d: "Adını çevresinde yetişen safran çiçeklerinden alan tarihi yapıdır.", c: "En Ünlü Yerler", p: 97, w: 80 },
+                { t: "Mavi Badem Şekeri", d: "Rengini doğal hayalet ağacı özünden alan Mardin'e özgü tatlıdır.", c: "Lezzet", p: 93, w: 88 }
             ],
             "madrid": [
-                { title: "Dünyanın En Eski Restoranı Burada", desc: "1725 yılında açılan Sobrino de Botín, Guinness Rekorlar Kitabı'na göre kesintisiz hizmet veren dünyanın en eski restoranıdır.", category: "Lezzet & Yaşam", popularity: 95, weirdness: 94, rating: 97 },
+                { t: "Dünyanın En Eski Restoranı", d: "1725'te açılan Sobrino de Botín kesintisiz hizmet veren en eski restorandır.", c: "Lezzet", p: 95, w: 94 },
+                { t: "Sıfır Kilometre Taşı", d: "Puerta del Sol meydanındaki bu taşa basanların şehre tekrar döneceğine inanılır.", c: "En Ünlü Yerler", p: 98, w: 78 },
+                { t: "Ayı ve Kocayemiş Sembolü", d: "Madrid'in eski adı Ayılar Diyarı anlamına gelir ve armasında ayı figürü vardır.", c: "Akla Gelmeyenler", p: 87, w: 93 }
+            ],
+            "tokyo": [
+                { t: "Shinjuku İstasyonu", d: "Günde 3.5 milyon insanın geçtiği istasyonun 200'den fazla çıkışı vardır.", c: "Akla Gelmeyenler", p: 95, w: 94 },
+                { t: "Sokakta Çöp Kutusu Yoktur", d: "Halk çöplerini gün boyu çantasında taşır buna rağmen şehir tertemizdir.", c: "Akla Gelmeyenler", p: 88, w: 97 },
+                { t: "Shibuya Yaya Geçidi", d: "Aynı anda 3.000 kişinin karşıya geçtiği dünyanın en ünlü geçididir.", c: "En Ünlü Yerler", p: 99, w: 60 }
+            ]
+        };
+        var facts = [], curCat = "Tümü";
+        function search() {
+            var val = document.getElementById("cityInput").value.trim();
+            if (!val) return;
+            var key = val.toLowerCase().replace(/İ/g,"i").replace(/I/g,"ı");
+            var name = val.charAt(0).toUpperCase() + val.slice(1);
+            curCat = "Tümü";
+            document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "Tümü"));
+            if (db[key]) { facts = db[key]; show(name); }
+            else {
+                document.getElementById("resultArea").style.display = "none";
+                document.getElementById("statusArea").style.display = "block";
+                document.getElementById("statusArea").innerHTML = "<h3>🔍 " + name + " aranıyor...</h3>";
+                fetch("https://wikipedia.org" + encodeURIComponent(name))
+                .then(r => r.json()).then(d => {
+                    if (d && d.extract) {
+                        var s = d.extract.split(". ").filter(x => x.length > 30);
+                        facts = s.slice(0, 5).map((x, i) => ({ t: "💡 Bilgi #" + (i+1), d: x + ".", c: i%2===0 ? "Akla Gelmeyenler" : "En Ünlü Yerler", p: 95-i*4, w: 80+i*4 }));
+                        show(d.title || name);
+                    } else { document.getElementById("statusArea").innerHTML = "<h3>😕 Bulunamadı. Örnek şehirleri dene!</h3>"; }
+                }).catch(() => { document.getElementById("statusArea").innerHTML = "<h3>⚠️ Hata oluştu, örnek şehirleri dene!</h3>"; });
+            }
+        }
+        function show(name) {
+            document.getElementById("statusArea").style.display = "none";
+            document.getElementById("resultArea").style.display = "block";
+            document.getElementById("selectedCityTitle").innerText = "📍 " + name;
+            render();
+        }
+        function render() {
+            var sort = document.getElementById("sortSelect").value;
+            var list = facts.filter(f => curCat === "Tümü" || f.c === curCat);
+            list.sort((a, b) => sort === "popular" ? b.p - a.p : b.w - a.w);
+            document.getElementById("cardsGrid").innerHTML = list.map(i => 
+                `<div class="card"><div class="card-top"><span class="badge">${i.c}</span><span class="score">${sort==="popular" ? "🔥 %"+i.p : "🤯 %"+i.w}</span></div><h3>${i.t}</h3><p>${i.d}</p></div>`
+            ).join("");
+        }
+        document.getElementById("searchBtn").onclick = search;
+        document.getElementById("cityInput").onkeydown = e => { if (e.key === "Enter") search(); };
+        document.querySelectorAll(".quick-btn").forEach(b => b.onclick = () => { document.getElementById("cityInput").value = b.dataset.city; search(); });
+        document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
+            document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
+            b.classList.add("active"); curCat = b.dataset.cat; render();
+        });
+        document.getElementById("sortSelect").onchange = render;
+    </script>
+</body>
+</html>
+        function show(name) {
+            document.getElementById("statusArea").style.display = "none";
+            document.getElementById("resultArea").style.display = "block";
+            document.getElementById("selectedCityTitle").innerText = "📍 " + name;
+            render();
+        }
+        function render() {
+            var sort = document.getElementById("sortSelect").value;
+            var list = facts.filter(f => curCat === "Tümü" || f.c === curCat);
+            list.sort((a, b) => sort === "popular" ? b.p - a.p : b.w - a.w);
+            document.getElementById("cardsGrid").innerHTML = list.map(i => 
+                `<div class="card"><div class="card-top"><span class="badge">${i.c}</span><span class="score">${sort==="popular" ? "🔥 %"+i.p : "🤯 %"+i.w}</span></div><h3>${i.t}</h3><p>${i.d}</p></div>`
+            ).join("");
+        }
+        document.getElementById("searchBtn").onclick = search;
+        document.getElementById("cityInput").onkeydown = e => { if (e.key === "Enter") search(); };
+        document.querySelectorAll(".quick-btn").forEach(b => b.onclick = () => { document.getElementById("cityInput").value = b.dataset.city; search(); });
+        document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
+            document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
+            b.classList.add("active"); curCat = b.dataset.cat; render();
+        });
+        document.getElementById("sortSelect").onchange = render;
+    </script>
+</body>
+</html>
