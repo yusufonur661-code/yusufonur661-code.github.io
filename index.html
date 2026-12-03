@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şehir Kaşifi - Akla Gelmeyen Şehir Bilgileri</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: #0b1120; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* Üst Alan ve Arama */
+        .hero { background: radial-gradient(circle at top, #1e293b 0%, #0b1120 100%); padding: 60px 20px 45px; text-align: center; border-bottom: 1px solid #1e293b; }
+        .hero h1 { font-size: 2.6rem; margin-bottom: 12px; background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #94a3b8; font-size: 1.05rem; max-width: 620px; margin: 0 auto 30px; line-height: 1.5; }
+
+        .search-box { max-width: 580px; margin: 0 auto; display: flex; gap: 10px; }
+        .search-box input { flex: 1; padding: 16px 20px; border-radius: 14px; border: 2px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; outline: none; transition: 0.3s; }
+        .search-box input:focus { border-color: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
+        .search-box button { padding: 16px 30px; border-radius: 14px; border: none; background: #38bdf8; color: #0f172a; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        .search-box button:hover { background: #0284c7; color: #fff; }
+
+        .quick-cities { margin-top: 18px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; color: #64748b; }
+        .quick-btn { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+        .quick-btn:hover { border-color: #38bdf8; color: #38bdf8; transform: translateY(-1px); }
+
+        /* Ana İçerik */
+        .container { max-width: 1100px; width: 100%; margin: 30px auto; padding: 0 20px; flex: 1; }
+        
+        .city-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .city-title { font-size: 1.9rem; color: #f8fafc; }
+        .fact-count { background: #1e293b; color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #334155; }
+
+        /* Kategori ve Sıralama Çubuğu */
+        .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 28px; background: #1e293b; padding: 16px; border-radius: 14px; border: 1px solid #334155; }
+        .categories { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 9px 16px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+        .cat-btn.active, .cat-btn:hover { background: #38bdf8; color: #0f172a; font-weight: 700; border-color: #38bdf8; }
+
+        .sort-wrapper { display: flex; align-items: center; gap: 8px; }
+        .sort-wrapper label { font-size: 0.85rem; color: #94a3b8; }
+        .sort-select { background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 9px 14px; border-radius: 10px; outline: none; cursor: pointer; font-size: 0.9rem; }
+
+        /* Kartlar */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+        .badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 5px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
+        .score-pill { background: rgba(251, 191, 36, 0.15); color: #fbbf24; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+        .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: #f1f5f9; line-height: 1.35; }
+        .card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; }
+
+        .status-box { text-align: center; padding: 60px 20px; color: #64748b; }
+        .loader { border: 4px solid #1e293b; border-top: 4px solid #38bdf8; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        footer { text-align: center; padding: 22px; color: #64748b; font-size: 0.88rem; border-top: 1px solid #1e293b; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>🌍 Şehir Kaşifi</h1>
+        <p>Dünyadan veya Türkiye'den istediğin şehri yaz; en ünlü yerlerinden akla gelmeyen ilginç sırlarına kadar kategorilere ayrılmış şekilde keşfet!</p>
+        
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Şehir adı yazın... (Örn: Trabzon, Tokyo, Mardin, Roma)" onkeypress="if(event.key==='Enter') searchCity()">
+            <button onclick="searchCity()">Keşfet</button>
+        </div>
+
+        <div class="quick-cities">
+            <span>Örnek Keşifler:</span>
+            <button class="quick-btn" onclick="quickSearch('Trabzon')">Trabzon</button>
+            <button class="quick-btn" onclick="quickSearch('Tokyo')">Tokyo</button>
+            <button class="quick-btn" onclick="quickSearch('Mardin')">Mardin</button>
+            <button class="quick-btn" onclick="quickSearch('Paris')">Paris</button>
+            <button class="quick-btn" onclick="quickSearch('İzmir')">İzmir</button>
+        </div>
+    </div>
+
+    <div class="container" id="resultArea" style="display: none;">
+        <div class="city-header">
+            <h2 class="city-title" id="selectedCityTitle"></h2>
+            <span class="fact-count" id="factCountBadge"></span>
+        </div>
+        
+        <div class="controls">
+            <div class="categories">
+                <button class="cat-btn active" onclick="filterCategory('Tümü', this)">✨ Tümü</button>
+                <button class="cat-btn" onclick="filterCategory('Akla Gelmeyenler', this)">🤯 Akla Gelmeyenler</button>
+                <button class="cat-btn" onclick="filterCategory('En Ünlü Yerler', this)">📸 Gezilecek & Ünlü</button>
+                <button class="cat-btn" onclick="filterCategory('Tarih & Kültür', this)">🏛️ Tarih & Kültür</button>
+                <button class="cat-btn" onclick="filterCategory('Lezzet & Yaşam', this)">🍽️ Lezzet & Yaşam</button>
+            </div>
+
+            <div class="sort-wrapper">
+                <label for="sortSelect">Sırala:</label>
+                <select class="sort-select" id="sortSelect" onchange="renderCards()">
+                    <option value="popular">🔥 En Ünlü / En Popüler</option>
+                    <option value="weird">🕵️ En Akla Gelmeyen / Sıra Dışı</option>
+                    <option value="rating">⭐ En Çok İlgi Çeken</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid" id="cardsGrid"></div>
+    </div>
+
+    <div class="container status-box" id="statusArea">
+        <h3>👆 Merak ettiğin herhangi bir şehri yukarıya yaz ve keşfe başla!</h3>
+    </div>
+
+    <footer>
+        Şehir Kaşifi &copy; 2026 — Her şehrin bilinmeyen bir hikayesi vardır.
+    </footer>
+
+    <script>
+        // Özel Kürasyonlu Eğlenceli Şehir Bilgileri
+        const curatedCities = {
+            "trabzon": [
+                { title: "Uzungöl Aslında Bir Heyelan Gölüdür", desc: "Yapay sanılan Uzungöl, 1600'lü yıllarda yamaçtan kopan dev kayaların Haldizen Deresi'nin önünü kapatmasıyla doğal olarak oluşmuştur.", category: "Akla Gelmeyenler", popularity: 96, weirdness: 92, rating: 98 },
+                { title: "Hamsinin 40'tan Fazla Yemeği Yapılır", desc: "Trabzon mutfağında hamsinin tatlısı, reçeli, böreği, pilavı ve ekmeği dahil 40'tan fazla farklı tarifi bulunur.", category: "Lezzet & Yaşam", popularity: 94, weirdness: 85, rating: 95 },
+                { title: "Sümela Manastırı Yerden 300 Metre Yüksekte", desc: "Sarp kayalıklara oyulmuş manastırın dış duvarlarındaki fresklerin bir kısmı hala çözülememiş gizemli semboller taşır.", category: "En Ünlü Yerler", popularity: 99, weirdness: 70, rating: 97 },
+                { title: "Kanuni Sultan Süleyman Burada Kuyumculuk Öğrendi", desc: "Trabzon'da doğan Kanuni, çocukluğunda burada usta bir kuyumcunun yanında altın ve gümüş işlemeciliği öğrenmiştir.", category: "Tarih & Kültür", popularity: 89, weirdness: 88, rating: 91 }
+            ],
+            "tokyo": [
+                { title: "Dünyanın En Kalabalık İstasyonu: Shinjuku", desc: "Günde ortalama 3.5 milyon insanın geçtiği bu istasyonun 200'den fazla çıkış kapısı vardır; ilk kez gidenler için kaybolmak neredeyse garantidir.", category: "Akla Gelmeyenler", popularity: 95, weirdness: 94, rating: 96 },
+                { title: "Sokaklarda Çöp Kutusu Bulmak Neredeyse İmkansız", desc: "1995'teki güvenlik önlemleri sonrası kaldırılan çöp kutuları yüzünden halk çöplerini gün boyu çantasında taşıyıp evde atar; buna rağmen şehir tertemizdir.", category: "Lezzet & Yaşam", popularity: 88, weirdness: 97, rating: 94 },
+                { title: "Shibuya Yaya Geçidi", desc: "Yeşil ışık yandığında aynı anda 3.000 kişinin karşıdan karşıya geçtiği dünyanın en ünlü yaya geçididir.", category: "En Ünlü Yerler", popularity: 99, weirdness: 60, rating: 95 }
+            ]
+        };
+
+        let currentFacts = [];
+        let currentCityName = "";
