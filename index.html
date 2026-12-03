@@ -135,28 +135,4 @@
     </script>
 </body>
 </html>
-        function show(name) {
-            document.getElementById("statusArea").style.display = "none";
-            document.getElementById("resultArea").style.display = "block";
-            document.getElementById("selectedCityTitle").innerText = "📍 " + name;
-            render();
-        }
-        function render() {
-            var sort = document.getElementById("sortSelect").value;
-            var list = facts.filter(f => curCat === "Tümü" || f.c === curCat);
-            list.sort((a, b) => sort === "popular" ? b.p - a.p : b.w - a.w);
-            document.getElementById("cardsGrid").innerHTML = list.map(i => 
-                `<div class="card"><div class="card-top"><span class="badge">${i.c}</span><span class="score">${sort==="popular" ? "🔥 %"+i.p : "🤯 %"+i.w}</span></div><h3>${i.t}</h3><p>${i.d}</p></div>`
-            ).join("");
-        }
-        document.getElementById("searchBtn").onclick = search;
-        document.getElementById("cityInput").onkeydown = e => { if (e.key === "Enter") search(); };
-        document.querySelectorAll(".quick-btn").forEach(b => b.onclick = () => { document.getElementById("cityInput").value = b.dataset.city; search(); });
-        document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
-            document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
-            b.classList.add("active"); curCat = b.dataset.cat; render();
-        });
-        document.getElementById("sortSelect").onchange = render;
-    </script>
-</body>
-</html>
+  
