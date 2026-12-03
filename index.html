@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Şehir Kaşifi - Akla Gelmeyen Şehir Bilgileri</title>
+    <title>Şehir Kaşifi</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
         body { background: #0b1120; color: #f8fafc; min-height: 100vh; }
-        .hero { background: #1e293b; padding: 50px 20px; text-align: center; border-bottom: 1px solid #334155; }
-        .hero h1 { font-size: 2.4rem; color: #38bdf8; margin-bottom: 10px; }
-        .hero p { color: #94a3b8; margin-bottom: 25px; }
+        .hero { background: #1e293b; padding: 45px 20px; text-align: center; border-bottom: 1px solid #334155; }
+        .hero h1 { font-size: 2.3rem; color: #38bdf8; margin-bottom: 10px; }
+        .hero p { color: #94a3b8; margin-bottom: 22px; }
         .search-box { max-width: 520px; margin: 0 auto; display: flex; gap: 10px; }
         .search-box input { flex: 1; padding: 14px; border-radius: 10px; border: 2px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; }
         .search-box button { padding: 14px 25px; border-radius: 10px; border: none; background: #38bdf8; color: #0f172a; font-weight: bold; cursor: pointer; }
         .quick-cities { margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
         .quick-btn { background: #0f172a; border: 1px solid #334155; color: #cbd5e1; padding: 6px 14px; border-radius: 20px; cursor: pointer; }
-        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
-        .controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: #1e293b; padding: 15px; border-radius: 12px; }
+        .container { max-width: 1000px; margin: 25px auto; padding: 0 20px; }
+        .controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: #1e293b; padding: 14px; border-radius: 12px; }
         .categories { display: flex; gap: 8px; flex-wrap: wrap; }
         .cat-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
         .cat-btn.active { background: #38bdf8; color: #0f172a; font-weight: bold; }
@@ -27,22 +27,22 @@
         .badge { color: #38bdf8; font-weight: bold; }
         .score { color: #fbbf24; font-weight: bold; }
         .card h3 { margin-bottom: 8px; font-size: 1.1rem; }
-        .card p { color: #94a3b8; font-size: 0.92rem; line-height: 1.4; }
+        .card p { color: #94a3b8; font-size: 0.92rem; line-height: 1.45; }
     </style>
 </head>
 <body>
     <div class="hero">
-        <h1>🌍 Şehir Kaşifi Pro</h1>
-        <p>Türkiye'den veya dünyadan istediğin şehri yaz; en ünlü yerlerinden akla gelmeyen sırlarına kadar keşfet!</p>
+        <h1>🌍 Şehir Kaşifi Global</h1>
+        <p>Dünyadaki veya Türkiye'deki herhangi bir şehri yaz; anında kategorilere ayrılmış ilginç bilgilerini keşfet!</p>
         <div class="search-box">
-            <input type="text" id="cityInput" placeholder="Şehir yaz... (Örn: Uşak, Rize, İzmir, Paris, Roma)">
+            <input type="text" id="cityInput" placeholder="İstediğin şehri yaz... (Örn: Artvin, Paris, Sivas, Roma)">
             <button id="searchBtn" type="button">Keşfet</button>
         </div>
         <div class="quick-cities">
+            <button type="button" class="quick-btn" data-city="Artvin">Artvin</button>
             <button type="button" class="quick-btn" data-city="Trabzon">Trabzon</button>
             <button type="button" class="quick-btn" data-city="Uşak">Uşak</button>
-            <button type="button" class="quick-btn" data-city="Rize">Rize</button>
-            <button type="button" class="quick-btn" data-city="Mardin">Mardin</button>
+            <button type="button" class="quick-btn" data-city="Paris">Paris</button>
             <button type="button" class="quick-btn" data-city="Tokyo">Tokyo</button>
         </div>
     </div>
@@ -53,7 +53,7 @@
                 <button type="button" class="cat-btn active" data-cat="Tümü">✨ Tümü</button>
                 <button type="button" class="cat-btn" data-cat="Akla Gelmeyenler">🤯 Akla Gelmeyenler</button>
                 <button type="button" class="cat-btn" data-cat="En Ünlü Yerler">📸 En Ünlü Yerler</button>
-                <button type="button" class="cat-btn" data-cat="Lezzet">🍽️ Lezzet</button>
+                <button type="button" class="cat-btn" data-cat="Lezzet & Kültür">🍽️ Lezzet & Kültür</button>
             </div>
             <select class="sort-select" id="sortSelect">
                 <option value="popular">🔥 En Ünlü / Popüler</option>
@@ -63,80 +63,54 @@
         <div class="grid" id="cardsGrid"></div>
     </div>
     <div class="container" id="statusArea" style="text-align:center; color:#64748b; padding:40px;">
-        <h3>👆 Yukarıdaki kutuya istediğin şehri yaz ve Keşfet butonuna bas!</h3>
+        <h3>👆 Dünyadan veya Türkiye'den istediğin şehri yazıp Keşfet'e bas!</h3>
     </div>
     <script>
-        var db = {
-            "trabzon": [
-                { t: "Uzungöl Bir Heyelan Gölüdür", d: "Yapay sanılan Uzungöl, yamaçtan kopan dev kayaların derenin önünü kapatmasıyla doğal oluşmuştur.", c: "Akla Gelmeyenler", p: 96, w: 94 },
-                { t: "Hamsinin 40 Farklı Yemeği", d: "Trabzon mutfağında hamsinin tatlısından reçeline kadar 40'tan fazla tarifi yapılır.", c: "Lezzet", p: 94, w: 85 },
-                { t: "Sümela Manastırı", d: "Yerden 300 metre yükseklikteki sarp kayalıklara oyulmuş tarihi manastırdır.", c: "En Ünlü Yerler", p: 99, w: 70 }
-            ],
-            "uşak": [
-                { t: "Dünyanın En Büyük 2. Kanyonu: Ulubey", d: "ABD'deki Büyük Kanyon'dan sonra dünyanın en uzun ikinci kanyonu Uşak'ın Ulubey ilçesindedir.", c: "En Ünlü Yerler", p: 97, w: 92 },
-                { t: "İlk Şeker Fabrikası Burada Kuruldu", d: "Cumhuriyet tarihinin ilk şeker fabrikası 1926 yılında Nuri Şeker öncülüğünde Uşak'ta açılmıştır.", c: "Akla Gelmeyenler", p: 90, w: 95 },
-                { t: "Karun Hazineleri ve Kanatlı Denizatı", d: "Dünyaca ünlü Karun Hazineleri Uşak'ta bulunmuştur ve şehrin müzesinde sergilenmektedir.", c: "En Ünlü Yerler", p: 95, w: 85 },
-                { t: "Tarhana Çorbasının Başkenti", d: "Uşak tarhanası 21 gün boyunca yoğrulup fermente edilerek hazırlanan tescilli bir lezzettir.", c: "Lezzet", p: 94, w: 82 }
-            ],
-            "rize": [
-                { t: "Türkiye'nin En Çok Yağış Alan İli", d: "Rize, yıl boyunca aldığı yoğun yağış sayesinde Türkiye'de çayın yetişebildiği tek bölgedir.", c: "Akla Gelmeyenler", p: 95, w: 88 },
-                { t: "Ayder Yaylası ve Kaçkar Dağları", d: "Bulutların üzerinde yürüyormuş hissi veren yaylaları ve buzul gölleriyle dünyaca ünlüdür.", c: "En Ünlü Yerler", p: 99, w: 75 },
-                { t: "Anzer Balının Sırrı", d: "Sadece Anzer Yaylası'ndaki yüzlerce endemik çiçekten üretilen bal, dünyanın en değerli ballarındandır.", c: "Lezzet", p: 96, w: 91 }
-            ],
-            "mardin": [
-                { t: "Taş Evlerin Klima Etkisi", d: "Sarı kalker taşından yapılan evler yazın içeriyi serin, kışın sıcak tutar.", c: "Akla Gelmeyenler", p: 91, w: 95 },
-                { t: "Deyrulzafaran Manastırı", d: "Adını çevresinde yetişen safran çiçeklerinden alan tarihi yapıdır.", c: "En Ünlü Yerler", p: 97, w: 80 },
-                { t: "Mavi Badem Şekeri", d: "Rengini doğal hayalet ağacı özünden alan Mardin'e özgü tatlıdır.", c: "Lezzet", p: 93, w: 88 }
-            ],
-            "tokyo": [
-                { t: "Shinjuku İstasyonu", d: "Günde 3.5 milyon insanın geçtiği istasyonun 200'den fazla çıkışı vardır.", c: "Akla Gelmeyenler", p: 95, w: 94 },
-                { t: "Sokakta Çöp Kutusu Yoktur", d: "Halk çöplerini gün boyu çantasında taşır buna rağmen şehir tertemizdir.", c: "Akla Gelmeyenler", p: 88, w: 97 }
-            ]
-        };
         var facts = [], curCat = "Tümü";
-        function normalizeKey(str) {
-            return str.trim().replace(/İ/g, "i").replace(/I/g, "ı").replace(/Ş/g, "ş").replace(/Ğ/g, "ğ").replace(/Ü/g, "ü").replace(/Ö/g, "ö").replace(/Ç/g, "ç").toLowerCase();
-        }
         function search() {
             var val = document.getElementById("cityInput").value.trim();
             if (!val) return;
-            var key = normalizeKey(val);
-            var titleName = key.charAt(0).toLocaleUpperCase('tr-TR') + key.slice(1);
             curCat = "Tümü";
             document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "Tümü"));
-            if (db[key]) { facts = db[key]; show(titleName); return; }
             document.getElementById("resultArea").style.display = "none";
             document.getElementById("statusArea").style.display = "block";
-            document.getElementById("statusArea").innerHTML = "<h3>🔍 " + titleName + " bilgileri internetten çekiliyor...</h3>";
-            var apiUrl = "https://wikipedia.org" + encodeURIComponent(titleName);
-            fetch(apiUrl).then(r => r.json()).then(data => {
-                var pages = data.query.pages;
-                var pid = Object.keys(pages)[0];
-                if (pid !== "-1" && pages[pid].extract) {
-                    var s = pages[pid].extract.split(". ").filter(x => x.length > 35);
-                    var cats = ["Akla Gelmeyenler", "En Ünlü Yerler", "Lezzet"];
-                    facts = s.slice(0, 6).map((x, i) => ({ t: "💡 " + titleName + " Detayı #" + (i+1), d: x + ".", c: cats[i % cats.length], p: 96 - i*3, w: 78 + i*4 }));
-                    show(pages[pid].title || titleName);
-                } else {
-                    document.getElementById("statusArea").innerHTML = "<h3>😕 '" + titleName + "' için bilgi bulunamadı. Yazımı kontrol edip tekrar dene!</h3>";
-                }
-            }).catch(() => {
-                document.getElementById("statusArea").innerHTML = "<h3>⚠️ İnternet bağlantısı kurulamadı.</h3>";
-            });
+            document.getElementById("statusArea").innerHTML = "<h3>🔍 " + val + " bilgileri taranıyor...</h3>";
+            var old = document.getElementById("wikiScript");
+            if (old) old.remove();
+            var s = document.createElement("script");
+            s.id = "wikiScript";
+            s.src = "https://wikipedia.org" + encodeURIComponent(val) + "&gsrlimit=1&prop=extracts&exchars=4000&explaintext=1&format=json&callback=handleWiki";
+            document.body.appendChild(s);
         }
-        function show(name) {
+        function handleWiki(data) {
+            if (!data || !data.query || !data.query.pages) {
+                document.getElementById("statusArea").innerHTML = "<h3>😕 Bilgi bulunamadı, farklı bir şehir yazmayı dene!</h3>";
+                return;
+            }
+            var page = Object.values(data.query.pages)[0];
+            var sentences = page.extract.replace(/\n+/g, " ").split(". ").filter(x => x.length > 40 && x.length < 230 && !x.includes("=="));
+            var step = Math.max(1, Math.floor(sentences.length / 9));
+            facts = [];
+            for (var i = 0; i < sentences.length && facts.length < 9; i += step) {
+                var txt = sentences[i].trim() + ".";
+                var cat = "Akla Gelmeyenler";
+                if (/turizm|gezilecek|saray|cami|kilise|park|meydan|köprü|ada|plaj|dağ|müze|kale|yayla/i.test(txt)) cat = "En Ünlü Yerler";
+                else if (/mutfak|yemek|lezzet|ünlü|meşhur|festival|kültür|tarih|yüzyıl/i.test(txt)) cat = "Lezzet & Kültür";
+                var title = txt.split(" ").slice(0, 4).join(" ").replace(/[,:;]/g, "") + "...";
+                facts.push({ t: "💡 " + title, d: txt, c: cat, p: 96 - facts.length * 3, w: 72 + facts.length * 3 });
+            }
             document.getElementById("statusArea").style.display = "none";
             document.getElementById("resultArea").style.display = "block";
-            document.getElementById("selectedCityTitle").innerText = "📍 " + name + " Rehberi";
+            document.getElementById("selectedCityTitle").innerText = "📍 " + page.title + " Keşif Rehberi";
             render();
         }
         function render() {
             var sort = document.getElementById("sortSelect").value;
             var list = facts.filter(f => curCat === "Tümü" || f.c === curCat);
             list.sort((a, b) => sort === "popular" ? b.p - a.p : b.w - a.w);
-            document.getElementById("cardsGrid").innerHTML = list.map(i =>
+            document.getElementById("cardsGrid").innerHTML = list.length ? list.map(i =>
                 `<div class="card"><div class="card-top"><span class="badge">${i.c}</span><span class="score">${sort==="popular" ? "🔥 %"+i.p : "🤯 %"+i.w}</span></div><h3>${i.t}</h3><p>${i.d}</p></div>`
-            ).join("");
+            ).join("") : "<p style='color:#94a3b8;'>Bu kategoride bilgi çıkmadı, Tümü sekmesine bakabilirsin.</p>";
         }
         document.getElementById("searchBtn").onclick = search;
         document.getElementById("cityInput").onkeydown = e => { if (e.key === "Enter") search(); };
