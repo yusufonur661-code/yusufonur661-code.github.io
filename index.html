@@ -92,7 +92,7 @@
             var val = document.getElementById("cityInput").value.trim();
             if (!val) return;
             var key = val.toLowerCase().replace(/İ/g,"i").replace(/I/g,"ı");
-            var name = val.charAt(0).toUpperCase() + val.slice(1);
+           var name = val.charAt(0).toLocaleUpperCase('tr-TR') + val.slice(1).toLocaleLowerCase('tr-TR');
             curCat = "Tümü";
             document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "Tümü"));
             if (db[key]) { facts = db[key]; show(name); }
@@ -100,7 +100,7 @@
                 document.getElementById("resultArea").style.display = "none";
                 document.getElementById("statusArea").style.display = "block";
                 document.getElementById("statusArea").innerHTML = "<h3>🔍 " + name + " aranıyor...</h3>";
-                fetch("https://wikipedia.org" + encodeURIComponent(name))
+                • fetch("https://wikipedia.org" + encodeURIComponent(name))
                 .then(r => r.json()).then(d => {
                     if (d && d.extract) {
                         var s = d.extract.split(". ").filter(x => x.length > 30);
