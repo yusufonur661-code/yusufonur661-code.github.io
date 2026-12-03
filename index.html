@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Şehir Kaşifi</title>
+    <title>Şehir Kaşifi - Akla Gelmeyen Şehir Bilgileri</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
         body { background: #0b1120; color: #f8fafc; min-height: 100vh; }
         .hero { background: #1e293b; padding: 50px 20px; text-align: center; border-bottom: 1px solid #334155; }
         .hero h1 { font-size: 2.4rem; color: #38bdf8; margin-bottom: 10px; }
@@ -32,17 +32,17 @@
 </head>
 <body>
     <div class="hero">
-        <h1>🌍 Şehir Kaşifi</h1>
-        <p>Şehir adını yaz; en ünlü yerlerinden akla gelmeyen sırlarına kadar kategorilerle keşfet!</p>
+        <h1>🌍 Şehir Kaşifi Pro</h1>
+        <p>Türkiye'den veya dünyadan istediğin şehri yaz; en ünlü yerlerinden akla gelmeyen sırlarına kadar keşfet!</p>
         <div class="search-box">
-            <input type="text" id="cityInput" placeholder="Şehir yaz... (Trabzon, Uşak, Mardin, Madrid)">
+            <input type="text" id="cityInput" placeholder="Şehir yaz... (Örn: Uşak, Rize, İzmir, Paris, Roma)">
             <button id="searchBtn" type="button">Keşfet</button>
         </div>
         <div class="quick-cities">
             <button type="button" class="quick-btn" data-city="Trabzon">Trabzon</button>
             <button type="button" class="quick-btn" data-city="Uşak">Uşak</button>
+            <button type="button" class="quick-btn" data-city="Rize">Rize</button>
             <button type="button" class="quick-btn" data-city="Mardin">Mardin</button>
-            <button type="button" class="quick-btn" data-city="Madrid">Madrid</button>
             <button type="button" class="quick-btn" data-city="Tokyo">Tokyo</button>
         </div>
     </div>
@@ -63,7 +63,7 @@
         <div class="grid" id="cardsGrid"></div>
     </div>
     <div class="container" id="statusArea" style="text-align:center; color:#64748b; padding:40px;">
-        <h3>👆 Yukarıdan bir şehir seç veya yaz!</h3>
+        <h3>👆 Yukarıdaki kutuya istediğin şehri yaz ve Keşfet butonuna bas!</h3>
     </div>
     <script>
         var db = {
@@ -78,14 +78,15 @@
                 { t: "Karun Hazineleri ve Kanatlı Denizatı", d: "Dünyaca ünlü Karun Hazineleri Uşak'ta bulunmuştur ve şehrin müzesinde sergilenmektedir.", c: "En Ünlü Yerler", p: 95, w: 85 },
                 { t: "Tarhana Çorbasının Başkenti", d: "Uşak tarhanası 21 gün boyunca yoğrulup fermente edilerek hazırlanan tescilli bir lezzettir.", c: "Lezzet", p: 94, w: 82 }
             ],
+            "rize": [
+                { t: "Türkiye'nin En Çok Yağış Alan İli", d: "Rize, yıl boyunca aldığı yoğun yağış sayesinde Türkiye'de çayın yetişebildiği tek bölgedir.", c: "Akla Gelmeyenler", p: 95, w: 88 },
+                { t: "Ayder Yaylası ve Kaçkar Dağları", d: "Bulutların üzerinde yürüyormuş hissi veren yaylaları ve buzul gölleriyle dünyaca ünlüdür.", c: "En Ünlü Yerler", p: 99, w: 75 },
+                { t: "Anzer Balının Sırrı", d: "Sadece Anzer Yaylası'ndaki yüzlerce endemik çiçekten üretilen bal, dünyanın en değerli ballarındandır.", c: "Lezzet", p: 96, w: 91 }
+            ],
             "mardin": [
                 { t: "Taş Evlerin Klima Etkisi", d: "Sarı kalker taşından yapılan evler yazın içeriyi serin, kışın sıcak tutar.", c: "Akla Gelmeyenler", p: 91, w: 95 },
                 { t: "Deyrulzafaran Manastırı", d: "Adını çevresinde yetişen safran çiçeklerinden alan tarihi yapıdır.", c: "En Ünlü Yerler", p: 97, w: 80 },
                 { t: "Mavi Badem Şekeri", d: "Rengini doğal hayalet ağacı özünden alan Mardin'e özgü tatlıdır.", c: "Lezzet", p: 93, w: 88 }
-            ],
-            "madrid": [
-                { t: "Dünyanın En Eski Restoranı", d: "1725'te açılan Sobrino de Botín kesintisiz hizmet veren en eski restorandır.", c: "Lezzet", p: 95, w: 94 },
-                { t: "Sıfır Kilometre Taşı", d: "Puerta del Sol meydanındaki bu taşa basanların şehre tekrar döneceğine inanılır.", c: "En Ünlü Yerler", p: 98, w: 78 }
             ],
             "tokyo": [
                 { t: "Shinjuku İstasyonu", d: "Günde 3.5 milyon insanın geçtiği istasyonun 200'den fazla çıkışı vardır.", c: "Akla Gelmeyenler", p: 95, w: 94 },
@@ -93,39 +94,47 @@
             ]
         };
         var facts = [], curCat = "Tümü";
+        function normalizeKey(str) {
+            return str.trim().replace(/İ/g, "i").replace(/I/g, "ı").replace(/Ş/g, "ş").replace(/Ğ/g, "ğ").replace(/Ü/g, "ü").replace(/Ö/g, "ö").replace(/Ç/g, "ç").toLowerCase();
+        }
         function search() {
             var val = document.getElementById("cityInput").value.trim();
             if (!val) return;
-            var key = val.toLocaleLowerCase('tr-TR');
-            var name = val.charAt(0).toLocaleUpperCase('tr-TR') + val.slice(1).toLocaleLowerCase('tr-TR');
+            var key = normalizeKey(val);
+            var titleName = key.charAt(0).toLocaleUpperCase('tr-TR') + key.slice(1);
             curCat = "Tümü";
             document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "Tümü"));
-            if (db[key]) { facts = db[key]; show(name); }
-            else {
-                document.getElementById("resultArea").style.display = "none";
-                document.getElementById("statusArea").style.display = "block";
-                document.getElementById("statusArea").innerHTML = "<h3>🔍 " + name + " aranıyor...</h3>";
-                fetch("https://wikipedia.org" + encodeURIComponent(name))
-                .then(r => r.json()).then(d => {
-                    if (d && d.extract) {
-                        var s = d.extract.split(". ").filter(x => x.length > 30);
-                        facts = s.slice(0, 5).map((x, i) => ({ t: "💡 Bilgi #" + (i+1), d: x + ".", c: i%2===0 ? "Akla Gelmeyenler" : "En Ünlü Yerler", p: 95-i*4, w: 80+i*4 }));
-                        show(d.title || name);
-                    } else { document.getElementById("statusArea").innerHTML = "<h3>😕 Bulunamadı. Şehir adını kontrol et!</h3>"; }
-                }).catch(() => { document.getElementById("statusArea").innerHTML = "<h3>⚠️ Bağlantı hatası oluştu!</h3>"; });
-            }
+            if (db[key]) { facts = db[key]; show(titleName); return; }
+            document.getElementById("resultArea").style.display = "none";
+            document.getElementById("statusArea").style.display = "block";
+            document.getElementById("statusArea").innerHTML = "<h3>🔍 " + titleName + " bilgileri internetten çekiliyor...</h3>";
+            var apiUrl = "https://wikipedia.org" + encodeURIComponent(titleName);
+            fetch(apiUrl).then(r => r.json()).then(data => {
+                var pages = data.query.pages;
+                var pid = Object.keys(pages)[0];
+                if (pid !== "-1" && pages[pid].extract) {
+                    var s = pages[pid].extract.split(". ").filter(x => x.length > 35);
+                    var cats = ["Akla Gelmeyenler", "En Ünlü Yerler", "Lezzet"];
+                    facts = s.slice(0, 6).map((x, i) => ({ t: "💡 " + titleName + " Detayı #" + (i+1), d: x + ".", c: cats[i % cats.length], p: 96 - i*3, w: 78 + i*4 }));
+                    show(pages[pid].title || titleName);
+                } else {
+                    document.getElementById("statusArea").innerHTML = "<h3>😕 '" + titleName + "' için bilgi bulunamadı. Yazımı kontrol edip tekrar dene!</h3>";
+                }
+            }).catch(() => {
+                document.getElementById("statusArea").innerHTML = "<h3>⚠️ İnternet bağlantısı kurulamadı.</h3>";
+            });
         }
         function show(name) {
             document.getElementById("statusArea").style.display = "none";
             document.getElementById("resultArea").style.display = "block";
-            document.getElementById("selectedCityTitle").innerText = "📍 " + name;
+            document.getElementById("selectedCityTitle").innerText = "📍 " + name + " Rehberi";
             render();
         }
         function render() {
             var sort = document.getElementById("sortSelect").value;
             var list = facts.filter(f => curCat === "Tümü" || f.c === curCat);
             list.sort((a, b) => sort === "popular" ? b.p - a.p : b.w - a.w);
-            document.getElementById("cardsGrid").innerHTML = list.map(i => 
+            document.getElementById("cardsGrid").innerHTML = list.map(i =>
                 `<div class="card"><div class="card-top"><span class="badge">${i.c}</span><span class="score">${sort==="popular" ? "🔥 %"+i.p : "🤯 %"+i.w}</span></div><h3>${i.t}</h3><p>${i.d}</p></div>`
             ).join("");
         }
