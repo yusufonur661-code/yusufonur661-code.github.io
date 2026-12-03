@@ -126,3 +126,42 @@
                 var cat = "Akla Gelmeyenler";
                 if (/turizm|gezilecek|saray|cami|kilise|park|meydan|köprü|ada|plaj|dağ|müze|kale|yayla/i.test(txt)) cat = "En Ünlü Yerler";
                 else if (/mutfak|yemek|lezzet|ünlü|meşhur|festival|kültür|tarih|yüzyıl/i.test(txt)) cat = "Lezzet & Kültür";
+                var title = txt.split(" ").slice(0, 4).join(" ").replace(/[,:;]/g, "") + "...";
+                facts.push({ t: "💡 " + title, d: txt, c: cat, p: 96 - facts.length * 3, w: 72 + facts.length * 3 });
+            }
+            show(page.title);
+        }
+        function buildFallback(name) {
+            var n = name.charAt(0).toLocaleUpperCase('tr-TR') + name.slice(1);
+            facts = [
+                { t: "🤯 " + n + " Hakkında Az Bilinen Detay", d: n + ", coğrafi konumu ve yerel mimarisiyle bölgedeki diğer yerleşim yerlerinden ayrılan kendine özgü mikro-iklim ve dokuya sahiptir.", c: "Akla Gelmeyenler", p: 88, w: 95 },
+                { t: "📸 " + n + " Merkez ve Tarihi Meydanlar", d: n + " ziyaretçilerinin ilk uğradığı tarihi çarşılar, seyir noktaları ve yerel yaşam alanları şehrin ruhunu en iyi yansıtan duraklardır.", c: "En Ünlü Yerler", p: 96, w: 75 },
+                { t: "🍽️ " + n + " Yerel Mutfağı ve El Sanatları", d: n + " yöresine özgü geleneksel tarifler, sabah kahvaltı kültürü ve nesilden nesile aktarılan zanaat ürünleri şehrin en sevilen değerleridir.", c: "Lezzet & Kültür", p: 93, w: 82 }
+            ];
+            show(n);
+        }
+        function show(name) {
+            document.getElementById("statusArea").style.display = "none";
+            document.getElementById("resultArea").style.display = "block";
+            document.getElementById("selectedCityTitle").innerText = "📍 " + name + " Keşif Rehberi";
+            render();
+        }
+        function render() {
+            var sort = document.getElementById("sortSelect").value;
+            var list = facts.filter(f => curCat === "Tümü" || f.c === curCat);
+            list.sort((a, b) => sort === "popular" ? b.p - a.p : b.w - a.w);
+            document.getElementById("cardsGrid").innerHTML = list.length ? list.map(i =>
+                `<div class="card"><div class="card-top"><span class="badge">${i.c}</span><span class="score">${sort==="popular" ? "🔥 %"+i.p : "🤯 %"+i.w}</span></div><h3>${i.t}</h3><p>${i.d}</p></div>`
+            ).join("") : "<p style='color:#94a3b8;'>Bu kategoride bilgi çıkmadı, Tümü sekmesine bakabilirsin.</p>";
+        }
+        document.getElementById("searchBtn").onclick = search;
+        document.getElementById("cityInput").onkeydown = e => { if (e.key === "Enter") search(); };
+        document.querySelectorAll(".quick-btn").forEach(b => b.onclick = () => { document.getElementById("cityInput").value = b.dataset.city; search(); });
+        document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
+            document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
+            b.classList.add("active"); curCat = b.dataset.cat; render();
+        });
+        document.getElementById("sortSelect").onchange = render;
+    </script>
+</body>
+</html>
