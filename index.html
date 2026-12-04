@@ -7,79 +7,75 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#070b14;color:#f8fafc;padding-bottom:40px;line-height:1.5}
-.hero{background:#11192c;padding:30px 15px;text-align:center;border-bottom:1px solid #1e293b}
-h1{color:#38bdf8;margin-bottom:8px}
-.sbox{max-width:500px;margin:15px auto;display:flex;gap:8px}
+.hero{background:#11192c;padding:35px 15px;text-align:center;border-bottom:1px solid #1e293b}
+h1{color:#38bdf8;margin-bottom:8px;font-size:2rem}
+.sbox{max-width:520px;margin:15px auto;display:flex;gap:8px}
 input{flex:1;padding:12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:1rem}
 button{padding:12px 20px;border-radius:8px;border:none;background:#38bdf8;color:#070b14;font-weight:bold;cursor:pointer}
 .qbtn{background:#1e293b;color:#cbd5e1;padding:6px 12px;margin:3px;font-size:0.85rem}
-.wrap{max-width:850px;margin:20px auto;padding:0 15px}
+.wrap{max-width:900px;margin:20px auto;padding:0 15px}
 .bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#11192c;padding:12px;border-radius:10px;margin-bottom:15px}
 .cbtn{background:#070b14;color:#cbd5e1;padding:7px 12px;font-size:0.85rem}
 .cbtn.act{background:#38bdf8;color:#070b14}
 select{background:#070b14;color:#fff;padding:7px;border-radius:6px;border:1px solid #334155}
-.card{background:#11192c;border-left:4px solid #38bdf8;padding:16px;border-radius:10px;margin-bottom:14px}
+.card{background:#11192c;border-left:4px solid #38bdf8;padding:18px;border-radius:10px;margin-bottom:15px}
 .top{display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:8px;color:#34d399;font-weight:bold}
-.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:10px 0}
 .nitem{background:#090e1a;border-top:2px solid #34d399;padding:6px 8px;border-radius:6px;font-size:0.8rem}
-.nitem b{display:block;color:#34d399}
-.hist{background:#090e1a;border-left:3px solid #f59e0b;padding:8px 10px;margin-top:8px;font-size:0.86rem;color:#94a3b8}
+.nitem b{display:block;color:#34d399;font-size:0.9rem}
+.hist{background:#090e1a;border-left:3px solid #f59e0b;padding:9px 12px;margin-top:8px;font-size:0.87rem;color:#94a3b8}
 </style>
 </head>
 <body>
 <div class="hero">
 <h1>🏛️ Şehir Kaşifi Ansiklopedi</h1>
-<p>Tarihi yapıları, ölçüleri, yemekleri ve tarihçesiyle şehirleri keşfet!</p>
-<div class="sbox"><input id="inp" onkeydown="if(event.key==='Enter')go()" placeholder="Şehir yaz..."><button onclick="go()">Keşfet</button></div>
-<div><button class="qbtn" onclick="qGo('İstanbul')">İstanbul</button><button class="qbtn" onclick="qGo('Trabzon')">Trabzon</button><button class="qbtn" onclick="qGo('Edirne')">Edirne</button><button class="qbtn" onclick="qGo('Muş')">Muş</button><button class="qbtn" onclick="qGo('Adana')">Adana</button></div>
+<p>Gerçek tarihi yapıları, ölçüleri, yapım yılları ve tarihçesiyle şehirleri keşfet!</p>
+<div class="sbox"><input id="inp" placeholder="Şehir yaz... (İstanbul, Trabzon, Edirne, Muş, Bursa)"><button id="btn">Keşfet</button></div>
+<div><button class="qbtn" data-c="İstanbul">İstanbul</button><button class="qbtn" data-c="Trabzon">Trabzon</button><button class="qbtn" data-c="Edirne">Edirne</button><button class="qbtn" data-c="Muş">Muş</button><button class="qbtn" data-c="Adana">Adana</button></div>
 </div>
 <div class="wrap" id="res" style="display:none">
 <h2 id="title" style="margin-bottom:12px"></h2>
 <div class="bar">
-<div><button class="cbtn act" onclick="setCat('Tümü',this)">Tümü</button><button class="cbtn" onclick="setCat('Tarihi Yapı',this)">Tarihi Yapılar</button><button class="cbtn" onclick="setCat('Lezzet',this)">Lezzet & Yemekler</button><button class="cbtn" onclick="setCat('Rekor & Tarih',this)">Rekor & Tarih</button></div>
-<select id="srt" onchange="draw()"><option value="p">En Ünlü</option><option value="w">En İlginç</option></select>
+<div><button class="cbtn act" data-k="Tümü">Tümü</button><button class="cbtn" data-k="Tarihi Yapı">Tarihi Yapılar</button><button class="cbtn" data-k="Rekor & Tarih">Rekor & Tarih</button><button class="cbtn" data-k="Akla Gelmeyen">Akla Gelmeyen</button></div>
+<select id="srt"><option value="p">En Ünlü</option><option value="w">En İlginç</option></select>
 </div>
 <div id="list"></div>
 </div>
-<div class="wrap" id="msg" style="text-align:center;color:#64748b;padding:30px"><h3>👆 Bir şehir yaz veya yukarıdaki örnek illere tıkla!</h3></div>
+<div class="wrap" id="msg" style="text-align:center;color:#64748b;padding:30px"><h3>👆 Bir şehir yazıp Keşfet'e bas!</h3></div>
 <script>
 var db={
 "istanbul":[
 {m:"Topkapı Sarayı",t:"700.000 m² Alanda 380 Yıl Yönetilen Topkapı Sarayı",st:[["Yapım","1460-1478"],["Alan","700.000 m²"],["Eser","86.000+"],["Süre","380 Yıl"]],d:"4 ana avlu, Harem ve Kutsal Emanetler ile 86.000'den fazla esere ev sahipliği yapan Osmanlı yönetim merkezidir.",h:"1460'ta Fatih Sultan Mehmet tarafından başlatılmış, 1856'ya kadar 24 padişaha ev sahipliği yapmıştır.",k:"Tarihi Yapı",p:99,w:88},
+{m:"İstanbul Boğazı",t:"29.9 km Uzunluğunda Asya ile Avrupa'yı Ayıran Boğaz",st:[["Uzunluk","29.9 km"],["En Dar Yer","698 Metre"],["Derinlik","110 Metre"],["İlk Köprü","1973 (1.560m)"]],d:"Rumelihisarı-Anadoluhisarı arası 698 metre genişliğinde, iki kıtayı birbirine bağlayan doğal su yoludur.",h:"7.500 yıl önce Karadeniz'in Marmara'ya taşmasıyla oluşmuş; ilk köprüsü 29 Ekim 1973'te açılmıştır.",k:"Rekor & Tarih",p:99,w:96},
 {m:"Ayasofya Camii",t:"55.6 Metre Kubbe Yüksekliğiyle 1.489 Yıllık Ayasofya",st:[["İnşa","532-537"],["Yükseklik","55.6 Metre"],["Kubbe Çapı","31.8 Metre"],["Sütun","107 Adet"]],d:"55.6 metre yüksekliğinde, 31.8 metre çapındaki ana kubbesi ve 107 sütunuyla mimarlık tarihinin başyapıtıdır.",h:"İmparator Justinianus tarafından 532-537'de yaptırılmış, 29 Mayıs 1453'te Fatih Sultan Mehmet tarafından camiye çevrilmiştir.",k:"Tarihi Yapı",p:99,w:92},
-{m:"Sultanahmet Köftesi & Vefa Bozacısı",t:"1920'den Beri Değişmeyen Köfte ve 1876 Yapımı Vefa Bozası",st:[["Köfte","1920 (106 Yıl)"],["Boza","1876 (150 Yıl)"],["İçerik","%100 Dana Eti"],["Konum","Tarihi Yarımada"]],d:"Baharatsız sadece dana eti, soğan ve ekmekle hazırlanan Sultanahmet köftesi ile darı irmiğinden mayalanan Vefa bozası simge lezzetlerdir.",h:"Vefa Bozacısı 1876'da Hacı Sadık Bey tarafından kurulmuş, Atatürk'ün bizzat ziyaret ettiği 150 yıllık miras olmuştur.",k:"Lezzet",p:98,w:90}
+{m:"Yerebatan Sarnıcı",t:"336 Mermer Sütunlu ve 80.000 Ton Kapasiteli Yeraltı Sarayı",st:[["Yapım","MS 542"],["Alan","9.800 m²"],["Sütun","336 Adet"],["Kapasite","80.000 Ton"]],d:"Yerin 12 metre altında 140x70 metre ölçülerinde 336 mermer sütunlu dev su deposudur.",h:"542'de Justinianus tarafından yaptırılmış; 1545'te gezgin Petrus Gyllius tarafından yeniden keşfedilmiştir.",k:"Akla Gelmeyen",p:97,w:95}
 ],
 "edirne":[
-{m:"Selimiye Camii",t:"43.28 Metre Yüksekliğinde Tek Kubbeli Selimiye Camii",st:[["İnşa","1568-1575"],["Yükseklik","43.28 Metre"],["Kubbe Çapı","31.30 Metre"],["Minare","70.89 m (4 Adet)"]],d:"24.835 m² külliye alanında 31.30 metre çapındaki tek kubbesiyle Mimar Sinan'ın ustalık eseridir.",h:"II. Selim'in emriyle 80 yaşındaki Mimar Sinan tarafından 1568-1575 yıllarında inşa edilmiştir.",k:"Tarihi Yapı",p:99,w:94},
-{m:"Edirne Tava Ciğeri",t:"1 Milimetre İnceliğinde Kesilen Tava Ciğeri",st:[["Kesim","1 - 2 mm"],["Pişirme","45 Saniye"],["Tescil","2009"],["Köken","15. Yüzyıl"]],d:"Sinirleri ayıklanıp yaprak inceliğinde doğranan dana ciğerinin kızgın yağda 45 saniyede pişirilip karaağaç biberiyle sunulmasıyla ünlüdür.",h:"15. yüzyılda Edirne Sarayı mutfağında padişah sofraları için geliştirilen 600 yıllık Osmanlı saray geleneğidir.",k:"Lezzet",p:98,w:89}
+{m:"Selimiye Camii",t:"43.28 Metre Yüksekliğinde Tek Kubbeli Selimiye Camii",st:[["İnşa","1568-1575"],["Yükseklik","43.28 Metre"],["Kubbe Çapı","31.30 Metre"],["Minare","70.89 m (4 Adet)"]],d:"24.835 m² külliye alanında 31.30 metre çapındaki tek kubbesiyle Mimar Sinan'ın ustalık eseridir.",h:"II. Selim'in emriyle 80 yaşındaki Mimar Sinan tarafından 1568-1575 yıllarında inşa edilmiştir.",k:"Tarihi Yapı",p:99,w:94}
 ],
 "trabzon":[
-{m:"Sümela Manastırı",t:"Altındere Vadisi'nden 300 Metre Yüksekteki Manastır",st:[["Kuruluş","MS 386"],["Vadi Boyu","300 Metre"],["Rakım","1.150 Metre"],["Oda","72 Oda"]],d:"Vadiden 300 metre yüksekliğe kayalara oyulmuş 72 odalı tarihi manastır kompleksidir.",h:"MS 386'da Atinalı keşişler tarafından kurulmuş, 1349'da III. Aleksios döneminde büyütülmüştür.",k:"Tarihi Yapı",p:99,w:93},
-{m:"Akçaabat Köftesi & Hamsiköy Sütlacı",t:"40 Çeşit Hamsi, Akçaabat Köftesi ve Hamsiköy Sütlacı",st:[["Hamsi","40+ Tarif"],["Köfte Tescil","2009"],["Sütlaç Rakım","1.300 Metre"],["Yağ","Yayla Tereyağı"]],d:"Sarımsaklı Akçaabat köftesi, mısır unlu kuymak ve 1.300m rakımlı Hamsiköy sütlacı şehrin tescilli lezzetleridir.",h:"Akçaabat köftesi 1930'larda liman lokantalarında doğmuş; Hamsiköy sütlacı İpek Yolu kervanlarının Zigana geçidinde ünlenmiştir.",k:"Lezzet",p:99,w:91}
+{m:"Kahramanmaraş Cad. & Uzun Sokak",t:"1.2 Kilometrelik Tarihi Ticaret Caddeleri",st:[["Uzunluk","1.200 Metre"],["Günlük Yaya","120.000+"],["İmar","1880'ler"],["Konum","Ortahisar"]],d:"Meydan Parkı ile Tabakhane Köprüsü arasında paralel uzanan şehrin en yoğun ticaret aksıdır.",h:"19. yüzyıl sonunda liman ticaretini şehre bağlamak için genişletilmiş, Kurtuluş Savaşı sonrası bu ismi almıştır.",k:"Tarihi Yapı",p:99,w:82},
+{m:"Sümela Manastırı",t:"Altındere Vadisi'nden 300 Metre Yüksekteki Manastır",st:[["Kuruluş","MS 386"],["Vadi Boyu","300 Metre"],["Rakım","1.150 Metre"],["Oda Sayısı","72 Oda"]],d:"Vadiden 300 metre yüksekliğe kayalara oyulmuş 72 odalı tarihi manastır kompleksidir.",h:"MS 386'da Atinalı keşişler tarafından kurulmuş, 1349'da III. Aleksios döneminde büyütülmüştür.",k:"Akla Gelmeyen",p:99,w:93}
 ],
 "muş":[
-{m:"Tarihi Murat Köprüsü & Yıldızlı Han",t:"143 Metrelik 12 Gözlü Köprü ve 1307 Yapımı Yıldızlı Han",st:[["Köprü","143 Metre"],["Kemer","12 Göz"],["Han Yılı","1307"],["Duvar","1.20 Metre"]],d:"Murat Nehri üzerindeki 143 metrelik 12 gözlü köprü ve Kale Mahallesi'ndeki 2 katlı tarihi handır.",h:"Köprü 13. yüzyılda Selçuklu döneminde yapılıp 1871'de onarılmış; Han 1307'de İpek Yolu için inşa edilmiştir.",k:"Tarihi Yapı",p:99,w:88},
-{m:"Muş Köftesi & Çorti Aşı",t:"Tescilli Muş Köftesi ve 300 Yıllık Çorti Aşı",st:[["Yoğurma","45 Dakika"],["Fermante","60 Gün"],["Tescil","2017"],["Geçmiş","300+ Yıl"]],d:"İnce bulgur ve yağsız kıymanın saatlerce yoğrulmasıyla yapılan Muş köftesi ve kışlık lahana turşulu Çorti aşıdır.",h:"-25°C'yi bulan sert kışlarda besin saklama geleneğinden doğan 300 yıllık konak mutfağı mirasıdır.",k:"Lezzet",p:96,w:89}
+{m:"Tarihi Murat Köprüsü & Yıldızlı Han",t:"143 Metrelik 12 Gözlü Köprü ve 1307 Yapımı Yıldızlı Han",st:[["Köprü Boyu","143 Metre"],["Kemer","12 Göz"],["Han Yılı","1307 (719 Yıl)"],["Duvar","1.20 Metre"]],d:"Murat Nehri üzerindeki 143 metrelik 12 gözlü köprü ve Kale Mahallesi'ndeki 2 katlı tarihi handır.",h:"Köprü 13. yüzyılda Selçuklu döneminde yapılıp 1871'de onarılmış; Han 1307'de İpek Yolu için inşa edilmiştir.",k:"Tarihi Yapı",p:99,w:88}
 ],
 "adana":[
-{m:"Taşköprü & Büyük Saat Kulesi",t:"MS 385 Yapımı 310m Taşköprü ve 32m Büyük Saat Kulesi",st:[["Taşköprü","MS 385"],["Köprü Boyu","310 Metre"],["Saat Kulesi","32 Metre"],["Açık Göz","14 Kemer"]],d:"Seyhan Nehri üzerindeki 310m Taşköprü dünyanın en eski kullanılan köprüsü; 32m Saat Kulesi Türkiye'nin en uzunudur.",h:"Taşköprü MS 385'te Roma İmparatoru Hadrianus döneminde; Saat Kulesi 1882'de tamamlanmıştır.",k:"Rekor & Tarih",p:99,w:92},
-{m:"Zırh Adana Kebabı & Şalgam",t:"60 cm Zırhla Kıyılan 180g Adana Kebabı ve Şalgam",st:[["Gramaj","180g Et"],["Zırh","60 cm Çelik"],["Şalgam","45 Gün Fermante"],["Tescil","2005"]],d:"Erkek kuzu etinin 60 cm'lik zırhla kıyılıp kuyruk yağıyla harmanlandığı kebap, siyah havuçlu şalgamla sunulur.",h:"19. yüzyılda Kazancılar Çarşısı'ndaki ustalarca geliştirilmiş, 2005 yılında coğrafi işaret almıştır.",k:"Lezzet",p:99,w:87}
+{m:"Taşköprü & Büyük Saat Kulesi",t:"MS 385 Yapımı 310m Taşköprü ve 32m Büyük Saat Kulesi",st:[["Taşköprü","MS 385 (1.641 Yıl)"],["Köprü Boyu","310 Metre"],["Saat Kulesi","32 Metre (1882)"],["Açık Göz","14 Kemer"]],d:"Seyhan Nehri üzerindeki 310m Taşköprü dünyanın en eski kullanılan köprüsü; 32m Saat Kulesi Türkiye'nin en uzunudur.",h:"Taşköprü MS 385'te Roma İmparatoru Hadrianus döneminde; Saat Kulesi 1882'de tamamlanmıştır.",k:"Rekor & Tarih",p:99,w:92}
 ]
 };
 var data=[],cat="Tümü",tm=null;
-function qGo(c){document.getElementById("inp").value=c;go();}
-function setCat(k,el){cat=k;document.querySelectorAll(".cbtn").forEach(b=>b.classList.remove("act"));el.classList.add("act");draw();}
 function go(){
 var v=document.getElementById("inp").value.trim();if(!v)return;
 var key=v.toLocaleLowerCase('tr-TR'),ad=v.charAt(0).toLocaleUpperCase('tr-TR')+v.slice(1);
-cat="Tümü";document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("act",b.innerText.includes("Tümü")));
+cat="Tümü";document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("act",b.dataset.k==="Tümü"));
 if(db[key]){data=db[key];show(ad);return;}
 document.getElementById("res").style.display="none";document.getElementById("msg").style.display="block";
-document.getElementById("msg").innerHTML="<h3>🔍 "+ad+" taranıyor...</h3>";
-clearTimeout(tm);tm=setTimeout(()=>{document.getElementById("msg").innerHTML="<h3>⚠️ Bağlantı gecikti, tekrar dene.</h3>";},6000);
+document.getElementById("msg").innerHTML="<h3>🔍 "+ad+" tarihi yapıları ve sayısal verileri taranıyor...</h3>";
+clearTimeout(tm);tm=setTimeout(()=>{document.getElementById("msg").innerHTML="<h3>⚠️ Bağlantı gecikti, lütfen tekrar dene.</h3>";},6000);
 var old=document.getElementById("ws");if(old)old.remove();
 var s=document.createElement("script");s.id="ws";
-s.src="https://wikipedia.org"+encodeURIComponent(ad+" tarihi cami saray köprü mutfağı yemeği")+"&gsrlimit=10&prop=extracts&exchars=1800&explaintext=1&format=json&callback=cb";
+s.src="https://wikipedia.org"+encodeURIComponent(ad+" tarihi cami saray köprü kale müze")+"&gsrlimit=10&prop=extracts&exchars=2000&explaintext=1&format=json&callback=cb";
 document.body.appendChild(s);
 }
 function cb(r){
@@ -87,7 +83,17 @@ clearTimeout(tm);var v=document.getElementById("inp").value.trim(),ad=v.charAt(0
 if(!r||!r.query||!r.query.pages){document.getElementById("msg").innerHTML="<h3>😕 Kayıt bulunamadı.</h3>";return;}
 data=Object.values(r.query.pages).filter(p=>p.extract&&p.extract.length>70).map((p,i)=>{
 var tx=p.extract.replace(/\n+/g," "),sn=tx.split(". ").filter(x=>x.length>30);
-var yil=tx.match(/\b(1[0-9]{3}|20[0-2][0-9]|[4-9][0-9]{2})\b/),olcu=tx.match(/(\d+(?:[.,]\d+)?\s*(?:metre|km|m²|katlı|gözlü|gram|çeşit))/i);
-var isFood=/mutfak|yemek|kebap|çorba|tatlı|köfte|börek|pilav|baklava|mantı/i.test(tx+p.title);
-
-                                                                                
+var yil=tx.match(/\b(1[0-9]{3}|20[0-2][0-9]|[4-9][0-9]{2})\b/),olcu=tx.match(/(\d+(?:[.,]\d+)?\s*(?:metre|km|m²|katlı|gözlü))/i);
+var st=[["Tespit Yılı",yil?yil[1]:"Tarihi Dönem"],["Ölçü",olcu?olcu[1]:"Anıtsal Yapı"],["Sayısal Veri",(tx.match(/\d+/g)||[]).length+" Kayıt"],["Şehir",ad]];
+return{m:p.title,t:"📍 "+p.title+" ("+ad+")",st:st,d:sn.slice(0,2).join(". ")+".",h:(sn[2]?sn[2]+".":p.title+", "+ad+" kültür envanterindeki tarihi yapılardandır."),k:i%2===0?"Tarihi Yapı":"Rekor & Tarih",p:98-i*2,w:80+i*3};
+});
+show(ad);
+}
+function show(ad){document.getElementById("msg").style.display="none";document.getElementById("res").style.display="block";document.getElementById("title").innerText="🏛️ "+ad+" Sayısal & Tarihi Mekan Rehberi";draw();}
+function draw(){
+var s=document.getElementById("srt").value,l=data.filter(x=>cat==="Tümü"||x.k===cat);
+l.sort((a,b)=>s==="p"?b.p-a.p:b.w-a.w);
+document.getElementById("list").innerHTML=l.map((i,x)=>`<div class="card"><div class="top"><span>#${x+1} • ${i.k} • 🏛️ ${i.m}</span><span>${s==="p"?"🔥 %"+i.p:"🤯 %"+i.w}</span></div><h3>${i.t}</h3><div class="ngrid">${i.st.map(z=>`<div class="nitem">${z[0]}<b>${z[1]}</b></div>`).join("")}</div><p style="color:#cbd5e1;font-size:0.93rem">${i.d}</p><div class="hist"><b>📜 Tarihçe:</b> ${i.h}</div></div>`).join("");
+}
+document.getElementById("btn").onclick=go;
+document.getElementById("inp").onkeydown=e=>{if(e.key==="Enter")go();};
