@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Şehir Kaşifi</title>
+<title>Şehir Kaşifi Ansiklopedi</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#070b14;color:#f8fafc;padding-bottom:40px}
+body{background:#070b14;color:#f8fafc;padding-bottom:40px;line-height:1.5}
 .hero{background:#11192c;padding:30px 15px;text-align:center;border-bottom:1px solid #1e293b}
 h1{color:#38bdf8;margin-bottom:8px}
 .sbox{max-width:500px;margin:15px auto;display:flex;gap:8px}
@@ -89,3 +89,5 @@ data=Object.values(r.query.pages).filter(p=>p.extract&&p.extract.length>70).map(
 var tx=p.extract.replace(/\n+/g," "),sn=tx.split(". ").filter(x=>x.length>30);
 var yil=tx.match(/\b(1[0-9]{3}|20[0-2][0-9]|[4-9][0-9]{2})\b/),olcu=tx.match(/(\d+(?:[.,]\d+)?\s*(?:metre|km|m²|katlı|gözlü|gram|çeşit))/i);
 var isFood=/mutfak|yemek|kebap|çorba|tatlı|köfte|börek|pilav|baklava|mantı/i.test(tx+p.title);
+
+                                                                                
