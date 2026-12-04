@@ -74,3 +74,11 @@ var v=document.getElementById("inp").value.trim();if(!v)return;
 var key=v.toLocaleLowerCase('tr-TR'),ad=v.charAt(0).toLocaleUpperCase('tr-TR')+v.slice(1);
 cat="Tümü";document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("act",b.dataset.k==="Tümü"));
 if(db[key]){data=db[key];show(ad);return;}
+document.getElementById("btn").onclick=go;
+document.getElementById("inp").onkeydown=e=>{if(e.key==="Enter")go();};
+document.querySelectorAll(".qbtn").forEach(b=>b.onclick=()=>{document.getElementById("inp").value=b.dataset.c;go();});
+document.querySelectorAll(".cbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".cbtn").forEach(x=>x.classList.remove("act"));b.classList.add("act");cat=b.dataset.k;draw();});
+document.getElementById("srt").onchange=draw;
+</script>
+</body>
+</html>
