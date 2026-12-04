@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Şehir Kaşifi Ansiklopedi</title>
+<title>Şehir Kaşifi</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#070b14;color:#f8fafc;padding-bottom:40px;line-height:1.5}
-.hero{background:#11192c;padding:35px 15px;text-align:center;border-bottom:1px solid #1e293b}
-h1{color:#38bdf8;margin-bottom:8px;font-size:2rem}
-.sbox{max-width:520px;margin:15px auto;display:flex;gap:8px}
+body{background:#070b14;color:#f8fafc;padding-bottom:40px}
+.hero{background:#11192c;padding:30px 15px;text-align:center;border-bottom:1px solid #1e293b}
+h1{color:#38bdf8;margin-bottom:8px}
+.sbox{max-width:500px;margin:15px auto;display:flex;gap:8px}
 input{flex:1;padding:12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:1rem}
 button{padding:12px 20px;border-radius:8px;border:none;background:#38bdf8;color:#070b14;font-weight:bold;cursor:pointer}
 .qbtn{background:#1e293b;color:#cbd5e1;padding:6px 12px;margin:3px;font-size:0.85rem}
-.wrap{max-width:900px;margin:20px auto;padding:0 15px}
+.wrap{max-width:850px;margin:20px auto;padding:0 15px}
 .bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#11192c;padding:12px;border-radius:10px;margin-bottom:15px}
 .cbtn{background:#070b14;color:#cbd5e1;padding:7px 12px;font-size:0.85rem}
 .cbtn.act{background:#38bdf8;color:#070b14}
 select{background:#070b14;color:#fff;padding:7px;border-radius:6px;border:1px solid #334155}
-.card{background:#11192c;border-left:4px solid #38bdf8;padding:18px;border-radius:10px;margin-bottom:15px}
+.card{background:#11192c;border-left:4px solid #38bdf8;padding:16px;border-radius:10px;margin-bottom:14px}
 .top{display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:8px;color:#34d399;font-weight:bold}
-.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:10px 0}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
 .nitem{background:#090e1a;border-top:2px solid #34d399;padding:6px 8px;border-radius:6px;font-size:0.8rem}
-.nitem b{display:block;color:#34d399;font-size:0.9rem}
-.hist{background:#090e1a;border-left:3px solid #f59e0b;padding:9px 12px;margin-top:8px;font-size:0.87rem;color:#94a3b8}
+.nitem b{display:block;color:#34d399}
+.hist{background:#090e1a;border-left:3px solid #f59e0b;padding:8px 10px;margin-top:8px;font-size:0.86rem;color:#94a3b8}
 </style>
 </head>
 <body>
@@ -36,7 +36,7 @@ select{background:#070b14;color:#fff;padding:7px;border-radius:6px;border:1px so
 <div class="wrap" id="res" style="display:none">
 <h2 id="title" style="margin-bottom:12px"></h2>
 <div class="bar">
-<div><button class="cbtn act" onclick="setCat('Tümü',this)">✨ Tümü</button><button class="cbtn" onclick="setCat('Tarihi Yapı',this)">🏛️ Tarihi Yapılar</button><button class="cbtn" onclick="setCat('Lezzet',this)">🍽️ Lezzet & Yemekler</button><button class="cbtn" onclick="setCat('Rekor & Tarih',this)">🏆 Rekor & Tarih</button></div>
+<div><button class="cbtn act" onclick="setCat('Tümü',this)">Tümü</button><button class="cbtn" onclick="setCat('Tarihi Yapı',this)">Tarihi Yapılar</button><button class="cbtn" onclick="setCat('Lezzet',this)">Lezzet & Yemekler</button><button class="cbtn" onclick="setCat('Rekor & Tarih',this)">Rekor & Tarih</button></div>
 <select id="srt" onchange="draw()"><option value="p">En Ünlü</option><option value="w">En İlginç</option></select>
 </div>
 <div id="list"></div>
@@ -75,7 +75,7 @@ var key=v.toLocaleLowerCase('tr-TR'),ad=v.charAt(0).toLocaleUpperCase('tr-TR')+v
 cat="Tümü";document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("act",b.innerText.includes("Tümü")));
 if(db[key]){data=db[key];show(ad);return;}
 document.getElementById("res").style.display="none";document.getElementById("msg").style.display="block";
-document.getElementById("msg").innerHTML="<h3>🔍 "+ad+" tarihi yapıları ve yemekleri taranıyor...</h3>";
+document.getElementById("msg").innerHTML="<h3>🔍 "+ad+" taranıyor...</h3>";
 clearTimeout(tm);tm=setTimeout(()=>{document.getElementById("msg").innerHTML="<h3>⚠️ Bağlantı gecikti, tekrar dene.</h3>";},6000);
 var old=document.getElementById("ws");if(old)old.remove();
 var s=document.createElement("script");s.id="ws";
@@ -88,3 +88,4 @@ if(!r||!r.query||!r.query.pages){document.getElementById("msg").innerHTML="<h3>�
 data=Object.values(r.query.pages).filter(p=>p.extract&&p.extract.length>70).map((p,i)=>{
 var tx=p.extract.replace(/\n+/g," "),sn=tx.split(". ").filter(x=>x.length>30);
 var yil=tx.match(/\b(1[0-9]{3}|20[0-2][0-9]|[4-9][0-9]{2})\b/),olcu=tx.match(/(\d+(?:[.,]\d+)?\s*(?:metre|km|m²|katlı|gözlü|gram|çeşit))/i);
+var isFood=/mutfak|yemek|kebap|çorba|tatlı|köfte|börek|pilav|baklava|mantı/i.test(tx+p.title);
