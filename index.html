@@ -30,18 +30,18 @@ select{background:#070b14;color:#fff;padding:7px;border-radius:6px;border:1px so
 <div class="hero">
 <h1>🏛️ Şehir Kaşifi Ansiklopedi</h1>
 <p>Tarihi yapıları, ölçüleri, yemekleri ve tarihçesiyle şehirleri keşfet!</p>
-<div class="sbox"><input id="inp" placeholder="Şehir yaz... (İstanbul, Trabzon, Edirne, Muş, Adana)"><button id="btn">Keşfet</button></div>
-<div><button class="qbtn" data-c="İstanbul">İstanbul</button><button class="qbtn" data-c="Trabzon">Trabzon</button><button class="qbtn" data-c="Edirne">Edirne</button><button class="qbtn" data-c="Muş">Muş</button><button class="qbtn" data-c="Adana">Adana</button></div>
+<div class="sbox"><input id="inp" onkeydown="if(event.key==='Enter')go()" placeholder="Şehir yaz..."><button onclick="go()">Keşfet</button></div>
+<div><button class="qbtn" onclick="qGo('İstanbul')">İstanbul</button><button class="qbtn" onclick="qGo('Trabzon')">Trabzon</button><button class="qbtn" onclick="qGo('Edirne')">Edirne</button><button class="qbtn" onclick="qGo('Muş')">Muş</button><button class="qbtn" onclick="qGo('Adana')">Adana</button></div>
 </div>
 <div class="wrap" id="res" style="display:none">
 <h2 id="title" style="margin-bottom:12px"></h2>
 <div class="bar">
-<div><button class="cbtn act" data-k="Tümü">✨ Tümü</button><button class="cbtn" data-k="Tarihi Yapı">🏛️ Tarihi Yapılar</button><button class="cbtn" data-k="Lezzet">🍽️ Lezzet & Yemekler</button><button class="cbtn" data-k="Rekor & Tarih">🏆 Rekor & Tarih</button></div>
-<select id="srt"><option value="p">En Ünlü</option><option value="w">En İlginç</option></select>
+<div><button class="cbtn act" onclick="setCat('Tümü',this)">✨ Tümü</button><button class="cbtn" onclick="setCat('Tarihi Yapı',this)">🏛️ Tarihi Yapılar</button><button class="cbtn" onclick="setCat('Lezzet',this)">🍽️ Lezzet & Yemekler</button><button class="cbtn" onclick="setCat('Rekor & Tarih',this)">🏆 Rekor & Tarih</button></div>
+<select id="srt" onchange="draw()"><option value="p">En Ünlü</option><option value="w">En İlginç</option></select>
 </div>
 <div id="list"></div>
 </div>
-<div class="wrap" id="msg" style="text-align:center;color:#64748b;padding:30px"><h3>👆 Bir şehir yazıp Keşfet'e bas!</h3></div>
+<div class="wrap" id="msg" style="text-align:center;color:#64748b;padding:30px"><h3>👆 Bir şehir yaz veya yukarıdaki örnek illere tıkla!</h3></div>
 <script>
 var db={
 "istanbul":[
@@ -67,17 +67,19 @@ var db={
 ]
 };
 var data=[],cat="Tümü",tm=null;
+function qGo(c){document.getElementById("inp").value=c;go();}
+function setCat(k,el){cat=k;document.querySelectorAll(".cbtn").forEach(b=>b.classList.remove("act"));el.classList.add("act");draw();}
 function go(){
 var v=document.getElementById("inp").value.trim();if(!v)return;
 var key=v.toLocaleLowerCase('tr-TR'),ad=v.charAt(0).toLocaleUpperCase('tr-TR')+v.slice(1);
-cat="Tümü";document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("act",b.dataset.k==="Tümü"));
+cat="Tümü";document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("act",b.innerText.includes("Tümü")));
 if(db[key]){data=db[key];show(ad);return;}
 document.getElementById("res").style.display="none";document.getElementById("msg").style.display="block";
-document.getElementById("msg").innerHTML="<h3>🔍 "+ad+" tarihi yapıları ve yöresel yemekleri taranıyor...</h3>";
-clearTimeout(tm);tm=setTimeout(()=>{document.getElementById("msg").innerHTML="<h3>⚠️ Bağlantı gecikti, lütfen tekrar dene.</h3>";},6000);
+document.getElementById("msg").innerHTML="<h3>🔍 "+ad+" tarihi yapıları ve yemekleri taranıyor...</h3>";
+clearTimeout(tm);tm=setTimeout(()=>{document.getElementById("msg").innerHTML="<h3>⚠️ Bağlantı gecikti, tekrar dene.</h3>";},6000);
 var old=document.getElementById("ws");if(old)old.remove();
 var s=document.createElement("script");s.id="ws";
-s.src="https://wikipedia.org"+encodeURIComponent(ad+" tarihi cami saray köprü mutfağı yemeği")+"&gsrlimit=12&prop=extracts&exchars=2000&explaintext=1&format=json&callback=cb";
+s.src="https://wikipedia.org"+encodeURIComponent(ad+" tarihi cami saray köprü mutfağı yemeği")+"&gsrlimit=10&prop=extracts&exchars=1800&explaintext=1&format=json&callback=cb";
 document.body.appendChild(s);
 }
 function cb(r){
@@ -86,5 +88,3 @@ if(!r||!r.query||!r.query.pages){document.getElementById("msg").innerHTML="<h3>�
 data=Object.values(r.query.pages).filter(p=>p.extract&&p.extract.length>70).map((p,i)=>{
 var tx=p.extract.replace(/\n+/g," "),sn=tx.split(". ").filter(x=>x.length>30);
 var yil=tx.match(/\b(1[0-9]{3}|20[0-2][0-9]|[4-9][0-9]{2})\b/),olcu=tx.match(/(\d+(?:[.,]\d+)?\s*(?:metre|km|m²|katlı|gözlü|gram|çeşit))/i);
-var isFood=/mutfak|yemek|kebap|çorba|tatlı|köfte|börek|pilav|baklava|mantı/i.test(tx+p.title);
-var st=[["Tespit Yılı",yil?yil[1]:"Tarihi Dönem"],["Özellik",olcu?olcu[1]:(isFood?"Yöresel Tarif":"Anıtsal Yapı")],["Sayısal Veri",(tx.match(/\d+/g)||[]).length+" Kayıt"],["Şehir",ad]];
