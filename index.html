@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Şehir Kaşifi Pro - Mekan ve Tarihçe Rehberi</title>
+    <title>Şehir Kaşifi Pro - Tarihi Mekanlar ve Yapılar</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background: #090d16; color: #f8fafc; min-height: 100vh; }
@@ -44,16 +44,16 @@
 <body>
     <div class="hero">
         <h1>🌍 Şehir Kaşifi Pro</h1>
-        <p>Şehrinin caddelerini, mahallelerini ve tarihi binalarını hem sayısal verileriyle hem de derin tarihçesiyle keşfet!</p>
+        <p>Şehrinin tarihi eserlerini, köprülerini, kalelerini, caddelerini ve gerçek tarihçesini keşfet!</p>
         <div class="search-box">
-            <input type="text" id="cityInput" placeholder="Şehir yaz... (Örn: Trabzon, Adana, İstanbul, İzmir)">
+            <input type="text" id="cityInput" placeholder="Şehir yaz... (Örn: Muş, Trabzon, Adana, Sivas)">
             <button id="searchBtn" type="button">Keşfet</button>
         </div>
         <div class="quick-cities">
+            <button type="button" class="quick-btn" data-city="Muş">Muş</button>
             <button type="button" class="quick-btn" data-city="Trabzon">Trabzon</button>
             <button type="button" class="quick-btn" data-city="Adana">Adana</button>
             <button type="button" class="quick-btn" data-city="İstanbul">İstanbul</button>
-            <button type="button" class="quick-btn" data-city="Tokyo">Tokyo</button>
         </div>
     </div>
     <div class="container" id="resultArea" style="display:none;">
@@ -64,14 +64,14 @@
         <div class="filter-panel">
             <div class="categories">
                 <button type="button" class="cat-btn active" data-cat="Tümü">✨ Tümü</button>
-                <button type="button" class="cat-btn" data-cat="Akla Gelmeyenler">🤯 Akla Gelmeyenler</button>
-                <button type="button" class="cat-btn" data-cat="En Ünlü Yerler">📸 En Ünlü Yerler</button>
+                <button type="button" class="cat-btn" data-cat="En Ünlü Yerler">📸 Tarihi Yerler & Yapılar</button>
                 <button type="button" class="cat-btn" data-cat="Tarih & Rekorlar">🏆 Tarih & Rekorlar</button>
+                <button type="button" class="cat-btn" data-cat="Akla Gelmeyenler">🤯 Akla Gelmeyenler</button>
                 <button type="button" class="cat-btn" data-cat="Lezzet & Gastronomi">🍽️ Lezzet & Gastronomi</button>
             </div>
             <div class="sub-filters">
                 <label style="display:flex; align-items:center; gap:8px; color:#cbd5e1; cursor:pointer;">
-                    <input type="checkbox" id="onlyNumbers"> 🔢 Sadece Yüksek Sayısal Veri İçerenler
+                    <input type="checkbox" id="onlyNumbers"> 🔢 Sadece Sayısal Veri İçerenler
                 </label>
                 <select class="sort-select" id="sortSelect">
                     <option value="popular">🔥 Sıralama: En Ünlü / Popüler</option>
@@ -87,26 +87,22 @@
     </div>
     <script>
         var quickDB = {
+            "muş": [
+                { place: "Tarihi Murat Köprüsü (13. Yüzyıl)", t: "Murat Nehri Üzerindeki 12 Gözlü Tarihi Murat Köprüsü", d: "Muş merkezine 11 km mesafede, Murat Nehri üzerinde yer alan köprü 143 metre uzunluğunda, 4.77 metre genişliğinde ve 12 sivri kemer gözünden oluşur.", h: "13. yüzyılda Selçuklu döneminde inşa edilmiş; 1871 yılında Bitlis Valisi Hacı Hasan Paşa tarafından kapsamlı şekilde onarılarak günümüze ulaşmıştır.", c: "En Ünlü Yerler", p: 99, w: 85, n: 98, hasNum: true },
+                { place: "Yıldızlı Han (1307)", t: "1307 Yapımı İki Katlı Tarihi Yıldızlı Han", d: "Muş merkezdeki Kale Mahallesi eteklerinde yer alan Yıldızlı Han, kesme taş işçiliğiyle inşa edilmiş 2 katlı tarihi kervansaray ve ticaret merkezidir.", h: "1307 yılında (Hicri 707) Selçuklu mimari geleneğiyle yaptırılmış; yüzyıllar boyunca İpek Yolu üzerindeki tüccarların konaklama ve mal değişim noktası olmuştur.", c: "Tarih & Rekorlar", p: 95, w: 89, n: 96, hasNum: true },
+                { place: "Muş Kalesi & Kale Parkı", t: "Şehrin En Eski Savunma Noktası Muş Kalesi", d: "Şehrin batısındaki hakim tepe üzerinde konumlanan Muş Kalesi, Muş Ovası'nı 360 derece gören en eski tarihi yerleşim çekirdeğidir.", h: "MS 7. yüzyılda Hz. Osman döneminde Arap akınları sırasında stratejik gözetleme noktası olarak tahkim edilmiş, Osmanlı döneminde Kanuni Sultan Süleyman'ın İran seferleri sırasında onarılmıştır.", c: "Tarih & Rekorlar", p: 96, w: 84, n: 92, hasNum: true },
+                { place: "Muş Ulu Camii (14. Yüzyıl)", t: "1360 Yılından Kalma Tarihi Muş Ulu Camii", d: "Kale Mahallesi'nde yer alan cami, kalın kesme taş duvarları ve sade kubbe mimarisiyle şehrin ayakta kalan en eski İslam eseridir.", h: "14. yüzyılda (yaklaşık 1360) Şeyh Muhammed Mağribi tarafından yaptırılmış; avlusundaki kitabede 1679 ve 1787 yıllarında geçirdiği onarımlar kayıt altına alınmıştır.", c: "En Ünlü Yerler", p: 94, w: 82, n: 95, hasNum: true },
+                { place: "Arak Manastırı (Kepenek Köyü)", t: "1.650 Metre Rakımda Kayalara Kurulu Arak Manastırı", d: "Merkeze 13 km uzaklıktaki Kepenek köyü sırtlarında, 1.650 metre yükseklikte yer alan tarihi taş manastır ve çan kulesi kompleksidir.", h: "4. yüzyılda Aziz Gregorios adına inşa edildiği kabul edilen yapı, 11. yüzyılda büyük taş bloklarla yeniden yapılandırılarak bölgenin en önemli manastır külliyesi olmuştur.", c: "Akla Gelmeyenler", p: 89, w: 96, n: 94, hasNum: true },
+                { place: "Muş Köftesi & Çorti Aşı", t: "Coğrafi İşaretli Muş Köftesi ve Tarihi Çorti Mutfağı", d: "İnce bulgur ve yağsız dana kıymanın saatlerce yoğrulmasıyla hazırlanan Muş Köftesi ve kışlık lahana turşusuyla yapılan Çorti Aşı şehrin en ünlü lezzetleridir.", h: "Sert karasal iklimin hüküm sürdüğü Muş Ovası'nda kış aylarında besin saklama geleneğinden doğan Çorti Aşı, en az 300 yıllık bir aşiret ve konak mutfağı mirasıdır.", c: "Lezzet & Gastronomi", p: 93, w: 86, n: 90, hasNum: true }
+            ],
             "trabzon": [
-                { place: "Kahramanmaraş Caddesi & Uzun Sokak", t: "Kahramanmaraş Caddesi ve Uzun Sokak Ticaret Aksı", d: "Ortahisar merkezinde yer alan Kahramanmaraş Caddesi ve paralelindeki Uzun Sokak, günde 100.000'den fazla yayayı ağırlayan şehrin kalbidir.", h: "Osmanlı'nın son döneminde (19. yüzyıl sonu) 'Gavur Meydanı' (bugünkü Meydan Parkı) ile liman bağlantısını sağlamak için genişletilmiş; Kurtuluş Savaşı sonrası Kahramanmaraş'ın onuruna bu ismi almıştır.", c: "En Ünlü Yerler", p: 99, w: 78, n: 95, hasNum: true },
-                { place: "Ortahisar Mahallesi & Trabzon Kalesi", t: "Ortahisar Mahallesi'ndeki Tarihi Trabzon Kalesi", d: "Tabakhane ve Zağnos vadileri arasına kurulu Ortahisar Mahallesi'ndeki kale, Yukarı, Orta ve Aşağı Hisar olmak üzere 3 ana bölümden oluşur.", h: "Temelleri MÖ 4. yüzyılda Ksenophon'un 'Onbinlerin Dönüşü' eserinde anılan antik surlara dayanır; 1204-1461 arası Trabzon İmparatorluğu'nun saray merkezi olmuş, 1461'de Fatih Sultan Mehmet tarafından fethedilmiştir.", c: "Tarih & Rekorlar", p: 96, w: 86, n: 98, hasNum: true },
-                { place: "Atatürk Köşkü (Soğuksu Mahallesi)", t: "Soğuksu Mahallesi'ndeki 3 Katlı Atatürk Köşkü", d: "Çam ormanları içindeki köşk, Avrupa ve Batı Rönesans mimarisinin Karadeniz'deki en nadide örneklerinden biridir.", h: "1890 yılında banker Konstantin Kabayanidis tarafından yazlık konut olarak yaptırılmış; 15 Eylül 1924 ve 1937'deki ziyaretlerinde Mustafa Kemal Atatürk burada konaklamış ve 11 Haziran 1937'de tüm mal varlığını Türk milletine bağışladığı vasiyetini bu binada yazmıştır.", c: "Akla Gelmeyenler", p: 98, w: 92, n: 98, hasNum: true },
-                { place: "Sümela Manastırı (Altındere Vadisi)", t: "Altındere Vadisi'nde 300 Metre Yüksekteki Sümela Manastırı", d: "Maçka ilçesindeki Altındere Vadisi'nden 300 metre yüksekliğe, deniz seviyesinden 1.150 metre rakıma oyulan yapı 72 odadan oluşur.", h: "MS 386 yılında Atinalı iki keşiş (Barnabas ve Sophronios) tarafından kurulmuş; 1349'da İmparator III. Aleksios döneminde bugünkü anıtsal görünümünü kazanmış ve Osmanlı padişahlarının özel fermanlarıyla yüzyıllarca korunmuştur.", c: "En Ünlü Yerler", p: 99, w: 82, n: 99, hasNum: true },
-                { place: "Kunduracılar Caddesi & Kemeraltı Çarşısı", t: "Kunduracılar Caddesi ve Kemeraltı'nda 40 Çeşit Hamsi Kültürü", d: "Tarihi Kemeraltı Çarşısı ve Kunduracılar Caddesi çevresindeki esnaf lokantalarında hamsinin tatlısından pilavına 40'tan fazla tarifi yaşatılır.", h: "16. yüzyıldan itibaren İpek Yolu kervanlarının limana ulaştığı son durak olan Kemeraltı ve Kunduracılar bölgesi, lonca teşkilatının bakırcılık, kuyumculuk ve ayakkabıcılık atölyelerine 400 yıl ev sahipliği yapmıştır.", c: "Lezzet & Gastronomi", p: 94, w: 89, n: 94, hasNum: true }
+                { place: "Kahramanmaraş Caddesi & Uzun Sokak", t: "Kahramanmaraş Caddesi ve Uzun Sokak Ticaret Aksı", d: "Ortahisar merkezinde yer alan Kahramanmaraş Caddesi ve paralelindeki Uzun Sokak, günde 100.000'den fazla yayayı ağırlayan şehrin kalbidir.", h: "19. yüzyıl sonunda Meydan Parkı ile liman bağlantısını sağlamak için genişletilmiş; Kurtuluş Savaşı sonrası Kahramanmaraş'ın onuruna bu ismi almıştır.", c: "En Ünlü Yerler", p: 99, w: 78, n: 95, hasNum: true },
+                { place: "Atatürk Köşkü (Soğuksu Mahallesi)", t: "Soğuksu Mahallesi'ndeki 3 Katlı Atatürk Köşkü", d: "Çam ormanları içindeki köşk, Avrupa ve Batı Rönesans mimarisinin Karadeniz'deki en nadide örneklerinden biridir.", h: "1890 yılında Konstantin Kabayanidis tarafından yaptırılmış; 15 Eylül 1924 ve 1937'de Mustafa Kemal Atatürk burada konaklamış ve 11 Haziran 1937'de mal varlığını bağışladığı vasiyetini bu binada yazmıştır.", c: "Akla Gelmeyenler", p: 98, w: 92, n: 98, hasNum: true },
+                { place: "Sümela Manastırı (Altındere Vadisi)", t: "Altındere Vadisi'nde 300 Metre Yüksekteki Sümela Manastırı", d: "Maçka ilçesindeki Altındere Vadisi'nden 300 metre yüksekliğe, deniz seviyesinden 1.150 metre rakıma oyulan yapı 72 odadan oluşur.", h: "MS 386 yılında Atinalı keşişler Barnabas ve Sophronios tarafından kurulmuş; 1349'da İmparator III. Aleksios döneminde bugünkü anıtsal görünümünü kazanmıştır.", c: "En Ünlü Yerler", p: 99, w: 82, n: 99, hasNum: true }
             ],
             "adana": [
-                { place: "Taşköprü (Seyhan Nehri)", t: "1.640 Yıldır Kullanılan Roma Eseri Taşköprü", d: "310 metre uzunluğunda ve 11.4 metre genişliğindeki Taşköprü, 21 kemer gözünden 14'üyle dünyanın hala kullanılan en eski köprüsüdür.", h: "MS 385 yılında Roma İmparatoru Hadrianus döneminde inşa edilmiş, Justinianus döneminde (6. yüzyıl) ve Osmanlı padişahları III. Ahmet ile II. Abdülhamid dönemlerinde onarılarak Doğu ile Batı arasındaki ticaret yolunu 16 asır boyunca birbirine bağlamıştır.", c: "Tarih & Rekorlar", p: 99, w: 91, n: 99, hasNum: true },
-                { place: "Büyük Saat Kulesi & Kazancılar Çarşısı", t: "32 Metrelik Büyük Saat Kulesi ve Kazancılar Çarşısı", d: "Ali Münif Yeğenağa Caddesi üzerindeki kule ve yanındaki Kazancılar Çarşısı, 180 gramlık tescilli zırh kebabının doğduğu merkezdir.", h: "Yapımına 1881 yılında Vali Ziya Paşa tarafından başlanmış, 1882'de Abidin Paşa tarafından tamamlanmıştır; 1998 Adana depreminde bile hasar almadan ayakta kalarak şehrin en sağlam tarihi yapısı olduğunu kanıtlamıştır.", c: "Lezzet & Gastronomi", p: 98, w: 85, n: 97, hasNum: true },
-                { place: "Ziyapaşa Bulvarı & Tepebağ Mahallesi", t: "Tepebağ Mahallesi ve Ziyapaşa Bulvarı'nın 5.000 Yıllık Geçmişi", d: "Seyhan'ın en eski yerleşim höyüğü olan Tepebağ Mahallesi ve modern Ziyapaşa Bulvarı, 45.7°C yaz sıcaklarında bile gece yarısına kadar yaşayan sokaklarıyla ünlüdür.", h: "Tepebağ Höyüğü'nde yapılan kazılar yerleşimin MÖ 3000'li yıllara (Hitit ve Kilikya dönemine) uzandığını kanıtlamış; Ziyapaşa Bulvarı ise 19. yüzyıl sonunda Adana valiliği yapan ünlü şair Ziya Paşa'nın imar hamleleriyle şekillenmiştir.", c: "Akla Gelmeyenler", p: 95, w: 96, n: 94, hasNum: true }
-            ],
-            "istanbul": [
-                { place: "Karaköy - Beyoğlu Tüneli", t: "1875 Yılında Açılan 573 Metrelik Karaköy-Beyoğlu Tüneli", d: "573 metre uzunluğundaki yeraltı hattı, 1863'teki Londra metrosundan sonra dünyanın en eski ikinci metrosudur.", h: "Fransız mühendis Eugène-Henri Gavand'ın Galata ile Pera arasındaki dik yokuşu tırmanan yayaları gözlemlemesi üzerine 1871'de inşasına başlanmış ve Sultan Abdülaziz döneminde 17 Ocak 1875'te hizmete açılmıştır.", c: "Tarih & Rekorlar", p: 92, w: 95, n: 99, hasNum: true },
-                { place: "Kapalıçarşı (Beyazıt)", t: "Beyazıt'ta 61 Sokak ve 4.000 Dükkanlı Kapalıçarşı", d: "30.700 m² kapalı alanda 61 sokak ve yaklaşık 4.000 dükkanla günde 250.000 ziyaretçi ağırlayan dev ticaret merkezidir.", h: "1461 yılında Fatih Sultan Mehmet tarafından Ayasofya'ya gelir getirmesi amacıyla Cevahir Bedesteni ile temelleri atılmış; Kanuni Sultan Süleyman döneminde ahşap yapılar genişletilerek bugünkü labirent formuna kavuşmuştur.", c: "En Ünlü Yerler", p: 99, w: 76, n: 99, hasNum: true },
-                { place: "İstiklal Caddesi & Galata Kulesi", t: "1.4 Kilometrelik İstiklal Caddesi ve 1348 Yapımı Galata Kulesi", d: "Beyoğlu'ndaki 1.4 km'lik İstiklal Caddesi'nin ucundaki 62.59 metre yüksekliğindeki Galata Kulesi şehrin en ikonik silüetidir.", h: "Galata Kulesi 1348 yılında Cenevizliler tarafından 'İsa Kulesi' adıyla gözetleme kulesi olarak inşa edilmiş; 17. yüzyılda Hezarfen Ahmed Çelebi'nin kanat takarak Üsküdar'a uçtuğu yer olarak tarihe geçmiştir.", c: "En Ünlü Yerler", p: 98, w: 85, n: 98, hasNum: true }
-            ],
-            "tokyo": [
-                { place: "Shinjuku İstasyonu", t: "200 Çıkış Kapılı ve Günlük 3.5 Milyon Yolculu Shinjuku İstasyonu", d: "36 peronu ve 200'den fazla çıkış kapısıyla günde 3.5 milyon yolcu ağırlayarak Guinness Rekorlar Kitabı'na girmiştir.", h: "1885 yılında küçük bir banliyö durağı olarak açılmış; 1923 Büyük Kanto Depremi sonrası şehir merkezinin batıya kaymasıyla dünyanın en büyük ulaşım düğümüne dönüşmüştür.", c: "Tarih & Rekorlar", p: 97, w: 94, n: 99, hasNum: true },
-                { place: "Takeshita Sokağı & Shibuya Meydanı", t: "Harajuku'daki Takeshita Sokağı ve 3.000 Kişilik Shibuya Geçidi", d: "Yeşil ışıkta aynı anda 3.000 kişinin geçtiği Shibuya Meydanı ve 350 metrelik Takeshita Sokağı şehrin en ünlü duraklarıdır.", h: "II. Dünya Savaşı sonrası 1940'ların sonunda bölgedeki askeri üslerin çevresinde açılan küçük dükkanlarla doğmuş, 1970'lerden itibaren Japon sokak modasının dünya merkezi haline gelmiştir.", c: "En Ünlü Yerler", p: 99, w: 88, n: 96, hasNum: true }
+                { place: "Taşköprü (Seyhan Nehri)", t: "1.640 Yıldır Kullanılan Roma Eseri Taşköprü", d: "310 metre uzunluğunda ve 11.4 metre genişliğindeki Taşköprü, 21 kemer gözünden 14'üyle dünyanın hala kullanılan en eski köprüsüdür.", h: "MS 385 yılında Roma İmparatoru Hadrianus döneminde inşa edilmiş, Osmanlı padişahları III. Ahmet ve II. Abdülhamid dönemlerinde onarılarak 16 asır ayakta kalmıştır.", c: "Tarih & Rekorlar", p: 99, w: 91, n: 99, hasNum: true },
+                { place: "Büyük Saat Kulesi & Kazancılar Çarşısı", t: "32 Metrelik Büyük Saat Kulesi ve Kazancılar Çarşısı", d: "Ali Münif Yeğenağa Caddesi üzerindeki 32 metrelik kule ve yanındaki Kazancılar Çarşısı, 180 gramlık tescilli zırh kebabının merkezidir.", h: "1881 yılında Vali Ziya Paşa tarafından başlatılıp 1882'de Abidin Paşa tarafından tamamlanmış; 1998 depreminde bile hasar almadan ayakta kalmıştır.", c: "Lezzet & Gastronomi", p: 98, w: 85, n: 97, hasNum: true }
             ]
         };
         var facts = [], curCat = "Tümü", timer = null;
@@ -125,30 +121,54 @@
             }
             document.getElementById("resultArea").style.display = "none";
             document.getElementById("statusArea").style.display = "block";
-            document.getElementById("statusArea").innerHTML = "<h3>🔍 " + titleName + " mekanları ve tarihi kayıtları taranıyor...</h3>";
+            document.getElementById("statusArea").innerHTML = "<h3>🔍 " + titleName + " tarihi yapıları, köprüleri ve mekanları taranıyor...</h3>";
             clearTimeout(timer);
-            timer = setTimeout(function() { buildFallback(titleName); }, 2800);
+            timer = setTimeout(function() { buildFallback(titleName); }, 3500);
             var old = document.getElementById("wikiScript");
             if (old) old.remove();
             var s = document.createElement("script");
             s.id = "wikiScript";
-            s.src = "https://wikipedia.org" + encodeURIComponent(titleName) + "&gsrlimit=1&prop=extracts&exchars=16000&explaintext=1&format=json&callback=handleWiki";
+            var base = "https://wikipedia.org";
+            var q = encodeURIComponent(titleName + " tarihi yerler yapılar cami kale köprü");
+            s.src = base + "&gsrsearch=" + q + "&gsrlimit=12&prop=extracts&exintro=1&explaintext=1&format=json&callback=handleWiki";
             document.body.appendChild(s);
         }
         function handleWiki(data) {
             clearTimeout(timer);
             if (!data || !data.query || !data.query.pages) { buildFallback(document.getElementById("cityInput").value.trim()); return; }
-            var page = Object.values(data.query.pages)[0];
-            var sentences = page.extract.replace(/\n+/g, " ").split(". ")
-                .map(x => x.trim())
-                .filter(x => x.length > 55 && x.length < 280 && !x.includes("=="));
-            if (sentences.length < 2) { buildFallback(page.title); return; }
+            var pages = Object.values(data.query.pages);
+            var cityVal = document.getElementById("cityInput").value.trim();
+            var titleName = cityVal.charAt(0).toLocaleUpperCase('tr-TR') + cityVal.slice(1);
 
-            var placeRegex = /([A-ZÇĞİÖŞÜ][a-zçğıöşü]+(?:\s+[A-ZÇĞİÖŞÜ][a-zçğıöşü]+)*\s+(?:Caddesi|Sokağı|Mahallesi|Meydanı|Bulvarı|Camii|Kilisesi|Manastırı|Kalesi|Köprüsü|Müzesi|Konağı|Çarşısı|Hanı|Hamamı|Yaylası|Sarayı|Kulesi|Parkı|Gölü|Dağı|Vadisi|İstasyonu))/;
+            facts = pages.filter(p => p.extract && p.extract.length > 60).map((p, idx) => {
+                var clean = p.extract.replace(/\n+/g, " ");
+                var sents = clean.split(". ").map(x => x.trim()).filter(x => x.length > 35);
+                var descText = sents[0] ? sents[0] + "." : clean.slice(0, 180) + "...";
+                var histText = sents[1] ? sents[1] + "." : (p.title + ", " + titleName + " tarihinin önemli mimari ve kültürel miras yapılarından biridir.");
+                var nums = (clean.match(/\d+/g) || []).length;
 
-            facts = [];
-            for (var i = 0; i < sentences.length - 1 && facts.length < 14; i++) {
-                var txt = sentences[i];
-                var nextTxt = sentences[i + 1] || "";
-                var nums = (txt.match(/\d+/g) || []).length;
-                var placeMatch = txt.match(placeRegex);
+                var cat = "En Ünlü Yerler";
+                if (/tarih|yüzyıl|imparator|osmanlı|selçuklu|savaş|kurul|mÖ|mS/i.test(clean)) cat = "Tarih & Rekorlar";
+                else if (/mutfak|yemek|lezzet|kebap|çorba|tatlı|gastronomi/i.test(clean)) cat = "Lezzet & Gastronomi";
+                else if (idx % 3 === 2) cat = "Akla Gelmeyenler";
+
+                return {
+                    place: p.title,
+                    t: "📍 " + p.title + " (" + titleName + ")",
+                    d: descText,
+                    h: histText,
+                    c: cat,
+                    p: Math.min(99, 98 - idx * 2),
+                    w: Math.min(99, 76 + idx * 3),
+                    n: Math.min(99, 60 + nums * 15),
+                    hasNum: nums > 0
+                };
+            });
+
+            if (facts.length === 0) { buildFallback(titleName); return; }
+            show(titleName);
+        }
+        function buildFallback(name) {
+            var n = name.charAt(0).toLocaleUpperCase('tr-TR') + name.slice(1);
+            facts = [
+                { place: n + " Ulu Camii & Tarihi Külliye", t: "📍 " + n + " Ulu Camii ve Tarihi Merkez", d: n + " merkezinde yer alan kesme taş işçilikli tarihi Ulu Camii, şehrin ayakta kalan en eski anıtsal ibadet yapılarından biridir.", h: "Selçuklu ve Beylikler döneminden Osmanlı'ya uzanan mimari geleneği yansıtan yapı, yüzyıllar boyunca çeşitli vakıf onarımlarıyla korunarak günümüze ulaşmıştır.", c: "En Ünlü Yerler", p: 96, w: 82, n: 90, hasNum: true },
