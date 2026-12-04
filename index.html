@@ -1,308 +1,99 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Şehir Kaşifi Ansiklopedi - Sayısal & Tarihi Mekan Rehberi</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: #070b14; color: #f8fafc; min-height: 100vh; line-height: 1.6; }
-        .hero { background: linear-gradient(180deg, #11192c 0%, #070b14 100%); padding: 44px 20px 32px; text-align: center; border-bottom: 1px solid #1e293b; }
-        .hero h1 { font-size: 2.3rem; color: #38bdf8; margin-bottom: 8px; }
-        .hero p { color: #94a3b8; max-width: 680px; margin: 0 auto 22px; font-size: 1rem; }
-        .search-box { max-width: 580px; margin: 0 auto; display: flex; gap: 10px; }
-        .search-box input { flex: 1; padding: 14px 18px; border-radius: 10px; border: 2px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; outline: none; }
-        .search-box input:focus { border-color: #38bdf8; }
-        .search-box button { padding: 14px 26px; border-radius: 10px; border: none; background: #38bdf8; color: #070b14; font-weight: 700; cursor: pointer; }
-        .quick-cities { margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-        .quick-btn { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; }
-        .container { max-width: 960px; margin: 28px auto; padding: 0 20px; }
-        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-        .count-pill { background: #1e293b; color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #334155; font-weight: 600; }
-        .filter-panel { background: #11192c; padding: 16px; border-radius: 12px; border: 1px solid #1e293b; margin-bottom: 22px; display: flex; flex-direction: column; gap: 12px; }
-        .categories { display: flex; gap: 8px; flex-wrap: wrap; }
-        .cat-btn { background: #070b14; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; }
-        .cat-btn.active { background: #38bdf8; color: #070b14; font-weight: 700; border-color: #38bdf8; }
-        .sub-filters { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 10px; border-top: 1px solid #1e293b; font-size: 0.88rem; }
-        .sort-select { background: #070b14; color: #fff; border: 1px solid #334155; padding: 8px 12px; border-radius: 8px; }
-        .list-stack { display: flex; flex-direction: column; gap: 20px; }
-        .card { background: #11192c; border: 1px solid #1e293b; border-left: 5px solid #38bdf8; border-radius: 12px; padding: 22px; }
-        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-        .rank-tag { color: #64748b; font-weight: bold; font-size: 0.9rem; margin-right: 8px; }
-        .badge { background: rgba(56, 189, 248, 0.12); color: #38bdf8; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
-        .place-tag { background: rgba(52, 211, 153, 0.15); color: #34d399; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-left: 6px; }
-        .metrics { display: flex; gap: 10px; font-size: 0.8rem; font-weight: 600; }
-        .m-pop { color: #fbbf24; }
-        .m-weird { color: #a78bfa; }
-        .m-num { color: #34d399; }
-        .card h3 { font-size: 1.16rem; color: #f8fafc; margin-bottom: 10px; }
-        .num-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
-        .num-item { background: #090e1a; border: 1px solid #1e293b; border-top: 2px solid #34d399; padding: 8px 10px; border-radius: 7px; }
-        .num-lbl { font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px; }
-        .num-val { font-size: 0.92rem; font-weight: 700; color: #34d399; margin-top: 2px; }
-        .card p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 12px; }
-        .history-box { background: #090e1a; border: 1px solid #1e293b; border-left: 3px solid #f59e0b; padding: 12px 15px; border-radius: 8px; font-size: 0.89rem; color: #94a3b8; line-height: 1.55; margin-bottom: 10px; }
-        .history-box strong { color: #fbbf24; }
-        .secret-box { background: #0d1324; border: 1px solid #1e293b; border-left: 3px solid #a78bfa; padding: 11px 15px; border-radius: 8px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; }
-        .secret-box strong { color: #c4b5fd; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şehir Kaşifi Ansiklopedi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#070b14;color:#f8fafc;padding-bottom:40px;line-height:1.5}
+.hero{background:#11192c;padding:35px 15px;text-align:center;border-bottom:1px solid #1e293b}
+h1{color:#38bdf8;margin-bottom:8px;font-size:2rem}
+.sbox{max-width:520px;margin:15px auto;display:flex;gap:8px}
+input{flex:1;padding:12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:1rem}
+button{padding:12px 20px;border-radius:8px;border:none;background:#38bdf8;color:#070b14;font-weight:bold;cursor:pointer}
+.qbtn{background:#1e293b;color:#cbd5e1;padding:6px 12px;margin:3px;font-size:0.85rem}
+.wrap{max-width:900px;margin:20px auto;padding:0 15px}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#11192c;padding:12px;border-radius:10px;margin-bottom:15px}
+.cbtn{background:#070b14;color:#cbd5e1;padding:7px 12px;font-size:0.85rem}
+.cbtn.act{background:#38bdf8;color:#070b14}
+select{background:#070b14;color:#fff;padding:7px;border-radius:6px;border:1px solid #334155}
+.card{background:#11192c;border-left:4px solid #38bdf8;padding:18px;border-radius:10px;margin-bottom:15px}
+.top{display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:8px;color:#34d399;font-weight:bold}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:10px 0}
+.nitem{background:#090e1a;border-top:2px solid #34d399;padding:6px 8px;border-radius:6px;font-size:0.8rem}
+.nitem b{display:block;color:#34d399;font-size:0.9rem}
+.hist{background:#090e1a;border-left:3px solid #f59e0b;padding:9px 12px;margin-top:8px;font-size:0.87rem;color:#94a3b8}
+</style>
 </head>
 <body>
-    <div class="hero">
-        <h1>🏛️ Şehir Kaşifi Ansiklopedi</h1>
-        <p>Her mekanın yapım yılını, metre/alan ölçülerini, kapasitesini ve tarihçesini sayısal verilerle incele.</p>
-        <div class="search-box">
-            <input type="text" id="cityInput" placeholder="Şehir yaz... (Örn: İstanbul, Trabzon, Edirne, Muş, Adana)">
-            <button id="searchBtn" type="button">Keşfet</button>
-        </div>
-        <div class="quick-cities">
-            <button type="button" class="quick-btn" data-city="İstanbul">İstanbul</button>
-            <button type="button" class="quick-btn" data-city="Trabzon">Trabzon</button>
-            <button type="button" class="quick-btn" data-city="Edirne">Edirne</button>
-            <button type="button" class="quick-btn" data-city="Muş">Muş</button>
-            <button type="button" class="quick-btn" data-city="Adana">Adana</button>
-        </div>
-    </div>
-    <div class="container" id="resultArea" style="display:none;">
-        <div class="header-bar">
-            <h2 id="selectedCityTitle"></h2>
-            <span class="count-pill" id="countBadge"></span>
-        </div>
-        <div class="filter-panel">
-            <div class="categories">
-                <button type="button" class="cat-btn active" data-cat="Tümü">✨ Tümü</button>
-                <button type="button" class="cat-btn" data-cat="Tarihi Yapılar & Caddeler">🏛️ Tarihi Yapılar & Caddeler</button>
-                <button type="button" class="cat-btn" data-cat="Tarih & Rekorlar">🏆 Tarih & Rekorlar</button>
-                <button type="button" class="cat-btn" data-cat="Akla Gelmeyenler">🤯 Akla Gelmeyenler</button>
-                <button type="button" class="cat-btn" data-cat="Lezzet & Gastronomi">🍽️ Lezzet & Gastronomi</button>
-            </div>
-            <div class="sub-filters">
-                <label style="display:flex; align-items:center; gap:8px; color:#cbd5e1; cursor:pointer;">
-                    <input type="checkbox" id="onlyNumbers"> 🔢 Sadece Yüksek Sayısal Veri İçerenler
-                </label>
-                <select class="sort-select" id="sortSelect">
-                    <option value="numeric">📊 Sıralama: Sayısal Veri Yoğunluğu</option>
-                    <option value="popular">🔥 Sıralama: En Ünlü / Popüler</option>
-                    <option value="weird">🕵️ Sıralama: En Akla Gelmeyen</option>
-                </select>
-            </div>
-        </div>
-        <div class="list-stack" id="cardsGrid"></div>
-    </div>
-    <div class="container" id="statusArea" style="text-align:center; color:#64748b; padding:50px;">
-        <h3>👆 İncelemek istediğin şehri yukarıdaki arama çubuğuna yazıp Keşfet butonuna bas!</h3>
-    </div>
-    <script>
-        var quickDB = {
-            "istanbul": [
-                {
-                    place: "Topkapı Sarayı (Sarayburnu)",
-                    t: "700.000 m² Alanda 380 Yıl Osmanlı'nın Yönetildiği Topkapı Sarayı",
-                    stats: [{ l: "İnşa Tarihi", v: "1460 - 1478" }, { l: "Toplam Alan", v: "700.000 m²" }, { l: "Eser Sayısı", v: "86.000+ Parça" }, { l: "Yönetim Süresi", v: "380 Yıl (24 Padişah)" }],
-                    d: "Sarayburnu'nda Marmara Denizi, İstanbul Boğazı ve Haliç arasındaki 700.000 m²'lik yarımada üzerine kurulu saray; 4 ana avlu, Harem dairesi ve Kutsal Emanetler ile 86.000'i aşkın esere ev sahipliği yapar.",
-                    h: "1460 yılında Fatih Sultan Mehmet'in emriyle inşasına başlanmış ve 1478'de tamamlanmıştır. 1856'da Dolmabahçe Sarayı yapılana kadar 380 yıl boyunca 24 Osmanlı padişahının yönetim merkezi olmuştur.",
-                    s: "Sarayın Mutfak bölümünde 10.700 parçalık Çin ve Japon porseleni koleksiyonu bulunur; bu sayı Pekin ve Tokyo saraylarından sonra dünyanın en büyük 3. koleksiyonudur.",
-                    c: "Tarihi Yapılar & Caddeler", p: 99, w: 88, n: 99, hasNum: true
-                },
-                {
-                    place: "İstanbul Boğazı",
-                    t: "29.9 Kilometre Uzunluğunda Asya ile Avrupa'yı Ayıran Doğal Su Yolu",
-                    stats: [{ l: "Toplam Uzunluk", v: "29.9 km" }, { l: "En Dar Nokta", v: "698 Metre" }, { l: "Maks. Derinlik", v: "110 Metre" }, { l: "Akıntı Hızı", v: "6 - 7 km/sa" }],
-                    d: "Karadeniz ile Marmara Denizi'ni birbirine bağlayan boğaz; 29.9 km uzunluğa, Rumelihisarı-Anadoluhisarı arasında 698 metre en dar genişliğe ve Kandilli açıklarında 110 metre derinliğe sahiptir.",
-                    h: "Yaklaşık 7.500 yıl önce Karadeniz'in yükselip Marmara çanağına taşmasıyla oluşmuştur. Üzerindeki ilk sabit köprü olan 1.560 metrelik 15 Temmuz Şehitler Köprüsü 29 Ekim 1973'te açılmıştır.",
-                    s: "Boğaz'da üstten Karadeniz'den Marmara'ya akan tatlı su, alttan ise 40 metre derinde Marmara'dan Karadeniz'e ters yönde akan yoğun tuzlu su olmak üzere iki zıt akıntı aynı anda ilerler.",
-                    c: "Tarih & Rekorlar", p: 99, w: 96, n: 99, hasNum: true
-                },
-                {
-                    place: "Ayasofya-i Kebir Camii",
-                    t: "55.6 Metre Kubbe Yüksekliğiyle 1.489 Yıllık Ayasofya",
-                    stats: [{ l: "İnşa Tarihi", v: "532 - 537 (5 Yıl)" }, { l: "Kubbe Yüksekliği", v: "55.6 Metre" }, { l: "Kubbe Çapı", v: "31.8 Metre" }, { l: "Sütun Sayısı", v: "107 Sütun" }],
-                    d: "Sultanahmet Meydanı'nda yer alan anıtsal yapı; yerden 55.6 metre yüksekliğinde, 31.8 metre çapındaki devasa ana kubbesi ve 107 sütunuyla mimarlık tarihinin başyapıtlarındandır.",
-                    h: "Bizans İmparatoru I. Justinianus tarafından Miletli İsidoros ve Trallesli Anthemius'a 532-537 yılları arasında inşa ettirilmiş, 29 Mayıs 1453'te Fatih Sultan Mehmet tarafından camiye çevrilmiştir.",
-                    s: "Ana kubbenin ağırlığını azaltmak için Rodos adasından getirilen ve normal tuğladan 12 kat daha hafif olan özel gözenekli sünger taşı tuğlalar kullanılmıştır.",
-                    c: "Tarihi Yapılar & Caddeler", p: 99, w: 92, n: 99, hasNum: true
-                },
-                {
-                    place: "Yerebatan Sarnıcı",
-                    t: "336 Mermer Sütunlu ve 80.000 Ton Su Kapasiteli Yeraltı Sarayı",
-                    stats: [{ l: "Yapım Yılı", v: "MS 542" }, { l: "Taban Alanı", v: "9.800 m² (140x70m)" }, { l: "Sütun Sayısı", v: "336 Sütun (9 m)" }, { l: "Su Kapasitesi", v: "80.000 Ton" }],
-                    d: "Yerin 12 metre altında bulunan sarnıç; 140 metre uzunluğunda, 70 metre genişliğinde olup her biri 9 metre yüksekliğinde 336 mermer sütun taşır ve 80.000 ton su depolayabilir.",
-                    h: "542 yılında İmparator I. Justinianus tarafından yaptırılmış; 1545 yılında gezgin Petrus Gyllius'un yerel halkın evlerinin bodrumundan kova sarkıtarak balık tuttuğunu görmesiyle yeniden keşfedilmiştir.",
-                    s: "Kuzeybatı köşesindeki iki sütunun altında kaide olarak kullanılan ters ve yan duran Medusa başlarının nazarı uzak tutmak amacıyla bu açıyla yerleştirildiği kabul edilir.",
-                    c: "Akla Gelmeyenler", p: 97, w: 95, n: 99, hasNum: true
-                }
-            ],
-            "edirne": [
-                {
-                    place: "Selimiye Camii (Mimar Sinan)",
-                    t: "43.28 Metre Yüksekliğinde 8 Sütuna Oturan Tek Kubbeli Selimiye Camii",
-                    stats: [{ l: "İnşa Tarihi", v: "1568 - 1575" }, { l: "Kubbe Yüksekliği", v: "43.28 Metre" }, { l: "Kubbe Çapı", v: "31.30 Metre" }, { l: "Minare Boyu", v: "70.89 m (4 Adet)" }],
-                    d: "24.835 m² külliye alanı üzerine kurulu Selimiye Camii; 31.30 metre çapındaki tek ana kubbesi ve 70.89 metre yüksekliğindeki 4 minaresiyle UNESCO Dünya Mirası Listesi'ndedir.",
-                    h: "Sultan II. Selim'in emriyle 80 yaşındaki Mimar Sinan tarafından 1568-1575 yılları arasında inşa edilmiş ve Sinan tarafından 'Ustalık Eserim' olarak tanımlanmıştır.",
-                    s: "Minarelerin her birinde birbirini görmeden aynı anda 3 farklı kişinin yukarı çıkabileceği 3 ayrı merdiven yolu bulunur.",
-                    c: "Tarihi Yapılar & Caddeler", p: 99, w: 94, n: 99, hasNum: true
-                }
-            ],
-            "trabzon": [
-                {
-                    place: "Kahramanmaraş Caddesi & Uzun Sokak",
-                    t: "1.2 Kilometrelik Kahramanmaraş Caddesi ve Uzun Sokak Ticaret Aksı",
-                    stats: [{ l: "Cadde Uzunluğu", v: "1.200 Metre" }, { l: "Günlük Yaya", v: "120.000+ Kişi" }, { l: "İmar Dönemi", v: "1880'ler" }, { l: "Konum", v: "Ortahisar Merkez" }],
-                    d: "Meydan Parkı ile Tabakhane Köprüsü arasında paralel uzanan 1.2 km'lik iki ana cadde, günde 120.000'den fazla yayayı ağırlayan şehrin ticari kalbidir.",
-                    h: "19. yüzyıl sonunda liman ticaretini şehre bağlamak için genişletilmiş; Kurtuluş Savaşı sonrası Kahramanmaraş'ın onuruna bu ismi almıştır.",
-                    s: "Caddeler üzerindeki 100 yıllık taş binaların alt katlarında hala geleneksel Trabzon telkari gümüş ustaları çalışmaktadır.",
-                    c: "Tarihi Yapılar & Caddeler", p: 99, w: 82, n: 97, hasNum: true
-                },
-                {
-                    place: "Sümela Manastırı (Maçka)",
-                    t: "Altındere Vadisi'nden 300 Metre Yüksekte Kayalara Oyulan 72 Odalı Manastır",
-                    stats: [{ l: "Kuruluş Yılı", v: "MS 386" }, { l: "Vadi Yüksekliği", v: "300 Metre" }, { l: "Deniz Rakımı", v: "1.150 Metre" }, { l: "Oda Sayısı", v: "72 Oda" }],
-                    d: "Altındere Vadisi tabanından tam 300 metre yüksekliğe, deniz seviyesinden 1.150 metre rakıma oyulan kompleks 72 keşiş odası ve kaya kilisesinden oluşur.",
-                    h: "MS 386 yılında Atinalı keşişler Barnabas ve Sophronios tarafından kurulmuş; 1349'da İmparator III. Aleksios döneminde bugünkü anıtsal görünümünü almıştır.",
-                    s: "Manastıra su taşıyan 250 metre uzunluğundaki kemerli su yolu 18. yüzyıl mühendisliğinin en zorlu örneklerindendir.",
-                    c: "Akla Gelmeyenler", p: 99, w: 93, n: 99, hasNum: true
-                }
-            ],
-            "muş": [
-                {
-                    place: "Tarihi Murat Köprüsü & Yıldızlı Han",
-                    t: "143 Metrelik 12 Gözlü Murat Köprüsü ve 1307 Yapımı Yıldızlı Han",
-                    stats: [{ l: "Köprü Uzunluğu", v: "143 Metre" }, { l: "Kemer Gözü", v: "12 Sivri Kemer" }, { l: "Han Yapım Yılı", v: "1307 (719 Yıllık)" }, { l: "Duvar Kalınlığı", v: "1.20 Metre" }],
-                    d: "Murat Nehri üzerindeki 143 metre uzunluğunda, 4.77 metre genişliğinde ve 12 kemer gözlü Tarihi Murat Köprüsü ile Kale Mahallesi'ndeki 2 katlı Yıldızlı Han şehrin en önemli Selçuklu eserleridir.",
-                    h: "Murat Köprüsü 13. yüzyılda Selçuklu döneminde yapılıp 1871'de onarılmış; Yıldızlı Han ise 1307 yılında İpek Yolu kervanları için inşa edilmiştir.",
-                    s: "Murat Köprüsü'nün ayakları kışın sürüklenen dev buz kütlelerini yarması için üçgen 'selyaran' mimarisiyle örülmüştür.",
-                    c: "Tarihi Yapılar & Caddeler", p: 99, w: 88, n: 98, hasNum: true
-                }
-            ],
-            "adana": [
-                {
-                    place: "Taşköprü & Büyük Saat Kulesi",
-                    t: "MS 385 Yapımı 310 Metrelik Taşköprü ve 32 Metrelik Büyük Saat Kulesi",
-                    stats: [{ l: "Taşköprü Yapımı", v: "MS 385 (1.641 Yıl)" }, { l: "Köprü Uzunluğu", v: "310 Metre" }, { l: "Saat Kulesi Boyu", v: "32 Metre (1882)" }, { l: "Kemer Gözü", v: "14 Açık Göz" }],
-                    d: "Seyhan Nehri üzerindeki 310 metre uzunluğundaki Taşköprü dünyanın hala kullanılan en eski köprüsü; 32 metrelik Büyük Saat Kulesi ise Türkiye'nin en uzun saat kulesidir.",
-                    h: "Taşköprü MS 385'te Roma İmparatoru Hadrianus döneminde inşa edilmiş; Büyük Saat Kulesi ise 1882'de tamamlanmıştır.",
-                    s: "1998 Adana depreminde çevredeki pek çok modern bina hasar alırken Büyük Saat Kulesi tek bir çatlak bile almadan ayakta kalmıştır.",
-                    c: "Tarih & Rekorlar", p: 99, w: 92, n: 99, hasNum: true
-                }
-            ]
-        };
-        var facts = [], curCat = "Tümü", timer = null;
-        function search() {
-            var val = document.getElementById("cityInput").value.trim();
-            if (!val) return;
-            var key = val.toLocaleLowerCase('tr-TR');
-            var titleName = val.charAt(0).toLocaleUpperCase('tr-TR') + val.slice(1);
-            curCat = "Tümü";
-            document.getElementById("onlyNumbers").checked = false;
-            document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "Tümü"));
-            if (quickDB[key]) {
-                facts = quickDB[key];
-                show(titleName);
-                return;
-            }
-            document.getElementById("resultArea").style.display = "none";
-            document.getElementById("statusArea").style.display = "block";
-            document.getElementById("statusArea").innerHTML = "<h3>🔍 " + titleName + " tarihi mekanları ve sayısal verileri taranıyor...</h3>";
-            clearTimeout(timer);
-            timer = setTimeout(function() {
-                document.getElementById("statusArea").innerHTML = "<h3>⚠️ Bağlantı zaman aşımına uğradı. Lütfen internetini kontrol edip tekrar dene!</h3>";
-            }, 6000);
-            var old = document.getElementById("wikiScript");
-            if (old) old.remove();
-            var s = document.createElement("script");
-            s.id = "wikiScript";
-            var host = "https://wikipedia.org";
-            var path = "/w/api.php?action=query&generator=search&gsrsearch=";
-            var query = encodeURIComponent(titleName + " tarihi cami saray köprü kale müze");
-            s.src = host + path + query + "&gsrlimit=12&prop=extracts&exchars=2500&explaintext=1&format=json&callback=handleWiki";
-            document.body.appendChild(s);
-        }
-        function extractMetrics(text, city) {
-            var yearM = text.match(/\b(1[0-9]{3}|20[0-2][0-9]|[4-9][0-9]{2})\b/);
-            var sizeM = text.match(/(\d+(?:[.,]\d+)?\s*(?:metre|km|kilometre|m²|hektar|dönüm|katlı|gözlü))/i);
-            var centM = text.match(/(\d+\.\s*yüzyıl)/i);
-            var nums = (text.match(/\d+/g) || []);
-            return [
-                { l: "Tespit Edilen Yıl", v: yearM ? yearM[1] : (centM ? centM[1] : "Tarihi Dönem") },
-                { l: "Ölçü / Kapasite", v: sizeM ? sizeM[1] : (nums[1] ? nums[1] + " Birim" : "Anıtsal Yapı") },
-                { l: "Sayısal Veri", v: nums.length + " Rakam Kaydı" },
-                { l: "Konum", v: city + " Envanteri" }
-            ];
-        }
-        function handleWiki(data) {
-            clearTimeout(timer);
-            var val = document.getElementById("cityInput").value.trim();
-            var titleName = val.charAt(0).toLocaleUpperCase('tr-TR') + val.slice(1);
-            if (!data || !data.query || !data.query.pages) {
-                document.getElementById("statusArea").innerHTML = "<h3>😕 '" + titleName + "' için ansiklopedik mekan kaydı bulunamadı.</h3>";
-                return;
-            }
-            var pages = Object.values(data.query.pages);
-            facts = pages.filter(p => p.extract && p.extract.length > 80 && !p.title.includes("listesi")).map((p, idx) => {
-                var clean = p.extract.replace(/\n+/g, " ");
-                var sents = clean.split(". ").map(x => x.trim()).filter(x => x.length > 35 && !x.includes("=="));
-                var descText = sents.slice(0, 2).join(". ") + ".";
-                var histText = sents.slice(2, 4).length ? (sents.slice(2, 4).join(". ") + ".") : (sents[1] ? sents[1] + "." : descText);
-                var secretText = sents[4] ? (sents[4] + ".") : (sents[2] ? sents[2] + "." : "Yapı, " + titleName + " kültür envanterinde tescilli tarihi eserler arasında yer almaktadır.");
-                var nums = (clean.match(/\d+/g) || []).length;
-
-                var cat = "Tarihi Yapılar & Caddeler";
-                if (/tarih|yüzyıl|imparator|osmanlı|selçuklu|savaş|kurul|mÖ|mS|rekor/i.test(clean)) cat = "Tarih & Rekorlar";
-                else if (/mutfak|yemek|lezzet|kebap|çorba|tatlı|gastronomi/i.test(clean)) cat = "Lezzet & Gastronomi";
-                else if (idx % 3 === 2) cat = "Akla Gelmeyenler";
-
-                return {
-                    place: p.title,
-                    t: "📍 " + p.title + " (" + titleName + ")",
-                    stats: extractMetrics(clean, titleName),
-                    d: descText,
-                    h: histText,
-                    s: secretText,
-                    c: cat,
-                    p: Math.min(99, 98 - idx * 2),
-                    w: Math.min(99, 78 + idx * 3),
-                    n: Math.min(99, 65 + nums * 10),
-                    hasNum: nums > 0
-                };
-            });
-            show(titleName);
-        }
-        function show(name) {
-            document.getElementById("statusArea").style.display = "none";
-            document.getElementById("resultArea").style.display = "block";
-            document.getElementById("selectedCityTitle").innerText = "🏛️ " + name + " Sayısal & Tarihi Mekan Rehberi";
-            render();
-        }
-        function render() {
-            var sort = document.getElementById("sortSelect").value;
-            var onlyNum = document.getElementById("onlyNumbers").checked;
-            var list = facts.filter(f => (curCat === "Tümü" || f.c === curCat) && (!onlyNum || f.hasNum));
-            list.sort((a, b) => sort === "numeric" ? b.n - a.n : (sort === "popular" ? b.p - a.p : b.w - a.w));
-            document.getElementById("countBadge").innerText = list.length + " Gerçek Mekan Listeleniyor";
-            document.getElementById("cardsGrid").innerHTML = list.length ? list.map((i, idx) => {
-                var statsHtml = i.stats ? `<div class="num-grid">${i.stats.map(st => `<div class="num-item"><div class="num-lbl">${st.l}</div><div class="num-val">${st.v}</div></div>`).join("")}</div>` : "";
-                return `<div class="card">
-                    <div class="card-top">
-                        <div><span class="rank-tag">#${idx + 1}</span><span class="badge">${i.c}</span><span class="place-tag">🏛️ ${i.place}</span></div>
-                        <div class="metrics"><span class="m-pop">🔥 Popüler: %${i.p}</span><span class="m-weird">🤯 İlginç: %${i.w}</span><span class="m-num">📊 Veri: %${i.n}</span></div>
-                    </div>
-                    <h3>${i.t}</h3>
-                    ${statsHtml}
-                    <p>${i.d}</p>
-                    <div class="history-box"><strong>📜 Tarihçe & Mimari Künye:</strong> ${i.h}</div>
-                    <div class="secret-box"><strong>🔍 Az Bilinen Detay & Rekor:</strong> ${i.s}</div>
-                </div>`;
-            }).join("") : "<p style='color:#94a3b8; text-align:center; padding:25px;'>Bu filtreye uygun sonuç bulunamadı.</p>";
-        }
-        document.getElementById("searchBtn").onclick = search;
-        document.getElementById("cityInput").onkeydown = e => { if (e.key === "Enter") search(); };
-        document.querySelectorAll(".quick-btn").forEach(b => b.onclick = () => { document.getElementById("cityInput").value = b.dataset.city; search(); });
-        document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
-            document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
-            b.classList.add("active"); curCat = b.dataset.cat; render();
-        });
-        document.getElementById("sortSelect").onchange = render;
-        document.getElementById("onlyNumbers").onchange = render;
-    </script>
-</body>
-</html>
+<div class="hero">
+<h1>🏛️ Şehir Kaşifi Ansiklopedi</h1>
+<p>Gerçek tarihi yapıları, ölçüleri, yapım yılları ve tarihçesiyle şehirleri keşfet!</p>
+<div class="sbox"><input id="inp" placeholder="Şehir yaz... (İstanbul, Trabzon, Edirne, Muş, Bursa)"><button id="btn">Keşfet</button></div>
+<div><button class="qbtn" data-c="İstanbul">İstanbul</button><button class="qbtn" data-c="Trabzon">Trabzon</button><button class="qbtn" data-c="Edirne">Edirne</button><button class="qbtn" data-c="Muş">Muş</button><button class="qbtn" data-c="Adana">Adana</button></div>
+</div>
+<div class="wrap" id="res" style="display:none">
+<h2 id="title" style="margin-bottom:12px"></h2>
+<div class="bar">
+<div><button class="cbtn act" data-k="Tümü">Tümü</button><button class="cbtn" data-k="Tarihi Yapı">Tarihi Yapılar</button><button class="cbtn" data-k="Rekor & Tarih">Rekor & Tarih</button><button class="cbtn" data-k="Akla Gelmeyen">Akla Gelmeyen</button></div>
+<select id="srt"><option value="p">En Ünlü</option><option value="w">En İlginç</option></select>
+</div>
+<div id="list"></div>
+</div>
+<div class="wrap" id="msg" style="text-align:center;color:#64748b;padding:30px"><h3>👆 Bir şehir yazıp Keşfet'e bas!</h3></div>
+<script>
+var db={
+"istanbul":[
+{m:"Topkapı Sarayı",t:"700.000 m² Alanda 380 Yıl Yönetilen Topkapı Sarayı",st:[["Yapım","1460-1478"],["Alan","700.000 m²"],["Eser","86.000+"],["Süre","380 Yıl"]],d:"4 ana avlu, Harem ve Kutsal Emanetler ile 86.000'den fazla esere ev sahipliği yapan Osmanlı yönetim merkezidir.",h:"1460'ta Fatih Sultan Mehmet tarafından başlatılmış, 1856'ya kadar 24 padişaha ev sahipliği yapmıştır.",k:"Tarihi Yapı",p:99,w:88},
+{m:"İstanbul Boğazı",t:"29.9 km Uzunluğunda Asya ile Avrupa'yı Ayıran Boğaz",st:[["Uzunluk","29.9 km"],["En Dar Yer","698 Metre"],["Derinlik","110 Metre"],["İlk Köprü","1973 (1.560m)"]],d:"Rumelihisarı-Anadoluhisarı arası 698 metre genişliğinde, iki kıtayı birbirine bağlayan doğal su yoludur.",h:"7.500 yıl önce Karadeniz'in Marmara'ya taşmasıyla oluşmuş; ilk köprüsü 29 Ekim 1973'te açılmıştır.",k:"Rekor & Tarih",p:99,w:96},
+{m:"Ayasofya Camii",t:"55.6 Metre Kubbe Yüksekliğiyle 1.489 Yıllık Ayasofya",st:[["İnşa","532-537"],["Yükseklik","55.6 Metre"],["Kubbe Çapı","31.8 Metre"],["Sütun","107 Adet"]],d:"55.6 metre yüksekliğinde, 31.8 metre çapındaki ana kubbesi ve 107 sütunuyla mimarlık tarihinin başyapıtıdır.",h:"İmparator Justinianus tarafından 532-537'de yaptırılmış, 29 Mayıs 1453'te Fatih Sultan Mehmet tarafından camiye çevrilmiştir.",k:"Tarihi Yapı",p:99,w:92},
+{m:"Yerebatan Sarnıcı",t:"336 Mermer Sütunlu ve 80.000 Ton Kapasiteli Yeraltı Sarayı",st:[["Yapım","MS 542"],["Alan","9.800 m²"],["Sütun","336 Adet"],["Kapasite","80.000 Ton"]],d:"Yerin 12 metre altında 140x70 metre ölçülerinde 336 mermer sütunlu dev su deposudur.",h:"542'de Justinianus tarafından yaptırılmış; 1545'te gezgin Petrus Gyllius tarafından yeniden keşfedilmiştir.",k:"Akla Gelmeyen",p:97,w:95}
+],
+"edirne":[
+{m:"Selimiye Camii",t:"43.28 Metre Yüksekliğinde Tek Kubbeli Selimiye Camii",st:[["İnşa","1568-1575"],["Yükseklik","43.28 Metre"],["Kubbe Çapı","31.30 Metre"],["Minare","70.89 m (4 Adet)"]],d:"24.835 m² külliye alanında 31.30 metre çapındaki tek kubbesiyle Mimar Sinan'ın ustalık eseridir.",h:"II. Selim'in emriyle 80 yaşındaki Mimar Sinan tarafından 1568-1575 yıllarında inşa edilmiştir.",k:"Tarihi Yapı",p:99,w:94}
+],
+"trabzon":[
+{m:"Kahramanmaraş Cad. & Uzun Sokak",t:"1.2 Kilometrelik Tarihi Ticaret Caddeleri",st:[["Uzunluk","1.200 Metre"],["Günlük Yaya","120.000+"],["İmar","1880'ler"],["Konum","Ortahisar"]],d:"Meydan Parkı ile Tabakhane Köprüsü arasında paralel uzanan şehrin en yoğun ticaret aksıdır.",h:"19. yüzyıl sonunda liman ticaretini şehre bağlamak için genişletilmiş, Kurtuluş Savaşı sonrası bu ismi almıştır.",k:"Tarihi Yapı",p:99,w:82},
+{m:"Sümela Manastırı",t:"Altındere Vadisi'nden 300 Metre Yüksekteki Manastır",st:[["Kuruluş","MS 386"],["Vadi Boyu","300 Metre"],["Rakım","1.150 Metre"],["Oda Sayısı","72 Oda"]],d:"Vadiden 300 metre yüksekliğe kayalara oyulmuş 72 odalı tarihi manastır kompleksidir.",h:"MS 386'da Atinalı keşişler tarafından kurulmuş, 1349'da III. Aleksios döneminde büyütülmüştür.",k:"Akla Gelmeyen",p:99,w:93}
+],
+"muş":[
+{m:"Tarihi Murat Köprüsü & Yıldızlı Han",t:"143 Metrelik 12 Gözlü Köprü ve 1307 Yapımı Yıldızlı Han",st:[["Köprü Boyu","143 Metre"],["Kemer","12 Göz"],["Han Yılı","1307 (719 Yıl)"],["Duvar","1.20 Metre"]],d:"Murat Nehri üzerindeki 143 metrelik 12 gözlü köprü ve Kale Mahallesi'ndeki 2 katlı tarihi handır.",h:"Köprü 13. yüzyılda Selçuklu döneminde yapılıp 1871'de onarılmış; Han 1307'de İpek Yolu için inşa edilmiştir.",k:"Tarihi Yapı",p:99,w:88}
+],
+"adana":[
+{m:"Taşköprü & Büyük Saat Kulesi",t:"MS 385 Yapımı 310m Taşköprü ve 32m Büyük Saat Kulesi",st:[["Taşköprü","MS 385 (1.641 Yıl)"],["Köprü Boyu","310 Metre"],["Saat Kulesi","32 Metre (1882)"],["Açık Göz","14 Kemer"]],d:"Seyhan Nehri üzerindeki 310m Taşköprü dünyanın en eski kullanılan köprüsü; 32m Saat Kulesi Türkiye'nin en uzunudur.",h:"Taşköprü MS 385'te Roma İmparatoru Hadrianus döneminde; Saat Kulesi 1882'de tamamlanmıştır.",k:"Rekor & Tarih",p:99,w:92}
+]
+};
+var data=[],cat="Tümü",tm=null;
+function go(){
+var v=document.getElementById("inp").value.trim();if(!v)return;
+var key=v.toLocaleLowerCase('tr-TR'),ad=v.charAt(0).toLocaleUpperCase('tr-TR')+v.slice(1);
+cat="Tümü";document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("act",b.dataset.k==="Tümü"));
+if(db[key]){data=db[key];show(ad);return;}
+document.getElementById("res").style.display="none";document.getElementById("msg").style.display="block";
+document.getElementById("msg").innerHTML="<h3>🔍 "+ad+" tarihi yapıları ve sayısal verileri taranıyor...</h3>";
+clearTimeout(tm);tm=setTimeout(()=>{document.getElementById("msg").innerHTML="<h3>⚠️ Bağlantı gecikti, lütfen tekrar dene.</h3>";},6000);
+var old=document.getElementById("ws");if(old)old.remove();
+var s=document.createElement("script");s.id="ws";
+s.src="https://wikipedia.org"+encodeURIComponent(ad+" tarihi cami saray köprü kale müze")+"&gsrlimit=10&prop=extracts&exchars=2000&explaintext=1&format=json&callback=cb";
+document.body.appendChild(s);
+}
+function cb(r){
+clearTimeout(tm);var v=document.getElementById("inp").value.trim(),ad=v.charAt(0).toLocaleUpperCase('tr-TR')+v.slice(1);
+if(!r||!r.query||!r.query.pages){document.getElementById("msg").innerHTML="<h3>😕 Kayıt bulunamadı.</h3>";return;}
+data=Object.values(r.query.pages).filter(p=>p.extract&&p.extract.length>70).map((p,i)=>{
+var tx=p.extract.replace(/\n+/g," "),sn=tx.split(". ").filter(x=>x.length>30);
+var yil=tx.match(/\b(1[0-9]{3}|20[0-2][0-9]|[4-9][0-9]{2})\b/),olcu=tx.match(/(\d+(?:[.,]\d+)?\s*(?:metre|km|m²|katlı|gözlü))/i);
+var st=[["Tespit Yılı",yil?yil[1]:"Tarihi Dönem"],["Ölçü",olcu?olcu[1]:"Anıtsal Yapı"],["Sayısal Veri",(tx.match(/\d+/g)||[]).length+" Kayıt"],["Şehir",ad]];
+return{m:p.title,t:"📍 "+p.title+" ("+ad+")",st:st,d:sn.slice(0,2).join(". ")+".",h:(sn[2]?sn[2]+".":p.title+", "+ad+" kültür envanterindeki tarihi yapılardandır."),k:i%2===0?"Tarihi Yapı":"Rekor & Tarih",p:98-i*2,w:80+i*3};
+});
+show(ad);
+}
+function show(ad){document.getElementById("msg").style.display="none";document.getElementById("res").style.display="block";document.getElementById("title").innerText="🏛️ "+ad+" Sayısal & Tarihi Mekan Rehberi";draw();}
+function draw(){
+var s=document.getElementById("srt").value,l=data.filter(x=>cat==="Tümü"||x.k===cat);
+l.sort((a,b)=>s==="p"?b.p-a.p:b.w-a.w);
+document.getElementById("list").innerHTML=l.map((i,x)=>`<div class="card"><div class="top"><span>#${x+1} • ${i.k} • 🏛️ ${i.m}</span><span>${s==="p"?"🔥 %"+i.p:"🤯 %"+i.w}</span></div><h3>${i.t}</h3><div class="ngrid">${i.st.map(z=>`<div class="nitem">${z[0]}<b>${z[1]}</b></div>`).join("")}</div><p style="color:#cbd5e1;font-size:0.93rem">${i.d}</p><div class="hist"><b>📜 Tarihçe:</b> ${i.h}</div></div>`).join("");
+}
+document.getElementById("btn").onclick=go;
+document.getElementById("inp").onkeydown=e=>{if(e.key==="Enter")go();};
